@@ -1,6 +1,4 @@
 (function () {
-  var IMG = {"trad-std": [["trad-std-main", "assets/img/fsp30-trad-std-main.webp"], ["trad-std-front", "assets/img/fsp30-trad-std-front.webp"], ["trad-std-long", "assets/img/fsp30-trad-std-long.webp"], ["trad-std-side", "assets/img/fsp30-trad-std-side.webp"], ["trad-std-living", "assets/img/fsp30-mod-std-living.webp"], ["trad-std-bedroom", "assets/img/fsp30-mod-std-bedroo.webp"], ["trad-std-bath", "assets/img/fsp30-mod-std-bath.webp"], ["trad-std-plan", "assets/img/fsp30-trad-std-plan.webp"]], "trad-lounge": [["trad-lounge-main", "assets/img/fsp30-trad-lounge-ma.webp"], ["trad-lounge-plan", "assets/img/fsp30-trad-lounge-pl.webp"]], "mod-std": [["mod-std-main", "assets/img/fsp30-mod-std-main.webp"], ["mod-std-front", "assets/img/fsp30-mod-std-front.webp"], ["mod-std-long", "assets/img/fsp30-mod-std-long.webp"], ["mod-std-side", "assets/img/fsp30-mod-std-side.webp"], ["mod-std-living", "assets/img/fsp30-mod-std-living.webp"], ["mod-std-bedroom", "assets/img/fsp30-mod-std-bedroo.webp"], ["mod-std-bath", "assets/img/fsp30-mod-std-bath.webp"], ["mod-std-plan", "assets/img/fsp30-mod-std-plan.webp"]], "mod-lounge": [["mod-lounge-main", "assets/img/fsp30-mod-lounge-mai.webp"], ["mod-lounge-plan", "assets/img/fsp30-mod-lounge-pla.webp"]]};
-  var PRICE = { 'trad-std': 2400000, 'trad-lounge': 2750000, 'mod-std': 3100000, 'mod-lounge': 3650000 };
   var KIT = { trad: 'традиционная комплектация', mod: 'модифицированная комплектация' };
   var CFG = {
     std: { out: 'терраса 5 м²', room: ['Терраса', '5 м²'], info: 'Дом с открытой террасой 5 м² у входа.' },
@@ -10,6 +8,7 @@
   function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
   function init(card) {
     if (card.zfReady) return; card.zfReady = true;
+    var IMG = JSON.parse(card.dataset.zfImages), PRICE = JSON.parse(card.dataset.zfPrices);
     var stage = card.querySelector('[data-zf-stage]'), thumbsBox = card.querySelector('[data-zf-thumbs]');
     var sw = card.querySelector('.zf-switch'), price = card.querySelector('[data-zf-price]');
     var st = { kit: 'trad', cfg: 'std', i: 0 }, cache = {};

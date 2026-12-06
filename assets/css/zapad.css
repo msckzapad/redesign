@@ -2018,3 +2018,6 @@ html{overflow-x:clip}
 .zp-partner--txt small{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(23,24,26,.6)}
 @media (max-width:1100px){.zp-partners--grid{grid-template-columns:1fr}.zp-partners__list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:560px){.zp-partners__list{grid-template-columns:repeat(2,minmax(0,1fr))}.zp-partner{height:58px}}
+
+/* Hide outdated labels when their catalog project is unpublished. */
+[data-fsp-price][hidden] { display: none !important; }
