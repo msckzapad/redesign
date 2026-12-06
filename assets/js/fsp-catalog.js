@@ -6,10 +6,40 @@
     const choices = [...controls.querySelectorAll('[data-fsp-view]')];
     const day = photo.querySelector('.fsp-mode__layer');
     const night = photo.querySelector('.fsp-mode__night');
+    const template = photo.querySelector('[data-fsp-night]');
+    const status = photo.querySelector('[data-fsp-mode-status]');
+    let activeChoice = choices[0];
+    let nightReady;
 
-    function select(choice) {
+    function loadNight() {
+      if (!nightReady) {
+        const image = template.content.firstElementChild.cloneNode(true);
+        image.loading = 'eager';
+        night.append(image);
+        nightReady = image.decode().then(() => true, () => {
+          image.remove();
+          nightReady = undefined;
+          return false;
+        });
+      }
+      return nightReady;
+    }
+
+    async function select(choice) {
       const mode = choice.dataset.fspView;
       const isNight = mode === 'night';
+      activeChoice = choice;
+      status.textContent = '';
+      if (isNight) {
+        controls.dataset.loading = '';
+        const loaded = await loadNight();
+        delete controls.dataset.loading;
+        if (activeChoice !== choice) return;
+        if (!loaded) {
+          status.textContent = 'Ночной вид не загрузился. Повторите попытку.';
+          return;
+        }
+      }
       photo.dataset.fspMode = mode;
       day.setAttribute('aria-hidden', String(isNight));
       night.setAttribute('aria-hidden', String(!isNight));
@@ -19,6 +49,9 @@
     }
 
     controls.hidden = false;
+    choices[1].addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') loadNight();
+    });
     choices.forEach((choice) => choice.addEventListener('click', () => select(choice)));
     controls.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;

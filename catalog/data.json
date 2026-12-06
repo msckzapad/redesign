@@ -9,6 +9,7 @@
       "id": "ready",
       "slug": "gotovye-resheniya-fsp",
       "name": "Готовые решения",
+      "subtitle": "Модульные дома и бани под ключ.",
       "title": "Готовые модульные дома и бани FSP PANEL в Московской области",
       "description": "Готовые дома и бани под ключ по технологии FSP PANEL. Пять проектов с планировками, комплектациями и ценами. Производство в Можайске."
     },
@@ -16,6 +17,7 @@
       "id": "exclusive",
       "slug": "eksklyuzivnaya-seriya-fsp",
       "name": "Эксклюзивная серия",
+      "subtitle": "Авторские дома и частные СПА-комплексы.",
       "title": "Эксклюзивная серия FSP PANEL — авторские дома и СПА-комплексы",
       "description": "Эксклюзивная серия МСК ЗАПАД. Архитектурные дома и частные СПА-комплексы по технологии FSP PANEL для Москвы и Московской области."
     }
@@ -26,16 +28,14 @@
       "group": "exclusive",
       "slug": "fsp-doma",
       "name": "FSP | Дома",
-      "title": "FSP | Дома — авторские модульные дома в Московской области",
-      "description": "Архитектурные дома FSP HOUSE-30 и FSP HOUSE-50 | LOFT от МСК ЗАПАД. Фасады, интерьеры и планировки домов FSP PANEL."
+      "legacyUrl": true
     },
     {
       "id": "spa",
       "group": "exclusive",
       "slug": "fsp-spa-kompleksy",
       "name": "FSP | СПА-комплексы",
-      "title": "FSP | СПА-комплексы — частные модульные СПА в Московской области",
-      "description": "Частные СПА-комплексы FSP PANEL для загородных участков, глэмпингов и баз отдыха. Архитектура, галереи и планировки МСК ЗАПАД."
+      "legacyUrl": true
     }
   ],
   "projects": [
@@ -105,7 +105,10 @@
           "height": 1024,
           "kind": "ext",
           "alt": "Дом 5×6, визуализация",
-          "cover": true
+          "cover": true,
+          "small": "assets/img/catalog/house56-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/house56-ext-480.webp"
         },
         {
           "src": "assets/img/house56-int1.webp",
@@ -228,7 +231,10 @@
           "height": 1086,
           "kind": "ext",
           "alt": "Дом 5×12, визуализация",
-          "cover": true
+          "cover": true,
+          "small": "assets/img/catalog/house512-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/house512-ext-480.webp"
         },
         {
           "src": "assets/img/house512-int1.webp",
@@ -348,7 +354,10 @@
           "height": 1086,
           "kind": "ext",
           "alt": "Баня 5×6, визуализация",
-          "cover": true
+          "cover": true,
+          "small": "assets/img/catalog/bath56-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/bath56-ext-480.webp"
         },
         {
           "src": "assets/img/bath56-int1.webp",
@@ -461,7 +470,10 @@
           "height": 1086,
           "kind": "ext",
           "alt": "Баня 2,5×6, визуализация",
-          "cover": true
+          "cover": true,
+          "small": "assets/img/catalog/bath256-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/bath256-ext-480.webp"
         },
         {
           "src": "assets/img/bath256-int1.webp",
@@ -578,7 +590,10 @@
           "height": 1050,
           "kind": "ext",
           "alt": "Баня 4,9×7,7, визуализация",
-          "cover": true
+          "cover": true,
+          "small": "assets/img/catalog/bath49-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/bath49-ext-480.webp"
         },
         {
           "src": "assets/img/bath49-int1.webp",
@@ -799,7 +814,10 @@
           "height": 864,
           "kind": "ext",
           "alt": "FSP HOUSE-30, общий вид, традиционная · стандарт",
-          "cover": true
+          "cover": true,
+          "small": "assets/img/catalog/fsp30-trad-std-main-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/fsp30-trad-std-main-480.webp"
         },
         {
           "src": "assets/img/fsp30-trad-std-front.webp",
@@ -924,7 +942,7 @@
       "category": "house",
       "productType": "Одноэтажный дом",
       "order": 40,
-      "priceFrom": null,
+      "priceFrom": 3890000,
       "area": "50 м²",
       "size": "5 × 10 м",
       "summary": "Одноэтажный дом с двумя спальнями и террасой в стиле Dark Industrial Loft.",
@@ -1030,24 +1048,26 @@
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-day.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-day-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-day-800.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Дневной вид дома с террасой",
           "avif": "assets/img/catalog/fsp-house-50-loft-day.avif",
           "cover": true,
-          "smallWidth": 680
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-day-480.webp"
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-night.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-night-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-night-800.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Дом с архитектурной подсветкой вечером",
-          "smallWidth": 680,
-          "mode": "night"
+          "smallWidth": 800,
+          "mode": "night",
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-night-480.webp"
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-living.webp",
@@ -1149,7 +1169,7 @@
       "category": "spa",
       "productType": "Частный СПА-комплекс",
       "order": 50,
-      "priceFrom": null,
+      "priceFrom": 1850000,
       "area": "30 м²",
       "size": "5 × 6 м",
       "summary": "Частный СПА-комплекс с парной, панорамным остеклением и крытой верандой с купелью.",
@@ -1215,24 +1235,26 @@
         },
         {
           "src": "assets/img/catalog/fsp-spa-30-day.webp",
-          "small": "assets/img/catalog/fsp-spa-30-day-680.webp",
+          "small": "assets/img/catalog/fsp-spa-30-day-800.webp",
           "width": 1536,
           "height": 1024,
           "kind": "ext",
           "alt": "СПА-павильон с двумя купелями на веранде днём",
           "avif": "assets/img/catalog/fsp-spa-30-day.avif",
           "cover": true,
-          "smallWidth": 680
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-day-480.webp"
         },
         {
           "src": "assets/img/catalog/fsp-spa-30-night.webp",
-          "small": "assets/img/catalog/fsp-spa-30-night-680.webp",
+          "small": "assets/img/catalog/fsp-spa-30-night-800.webp",
           "width": 1536,
           "height": 1024,
           "kind": "ext",
           "alt": "СПА-павильон с архитектурной подсветкой вечером",
-          "smallWidth": 680,
-          "mode": "night"
+          "smallWidth": 800,
+          "mode": "night",
+          "thumbnail": "assets/img/catalog/fsp-spa-30-night-480.webp"
         },
         {
           "src": "assets/img/catalog/fsp-spa-30-plan.webp",

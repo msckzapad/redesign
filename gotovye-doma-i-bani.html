@@ -27,53 +27,11 @@
 <link rel="stylesheet" href="assets/css/fsp-catalog.css">
 <script>if(!/[?&]zpstatic/.test(location.search))document.documentElement.classList.add('zp-js')</script>
 </head>
-<body class="zp" data-page="proizvodstvo">
-<!-- Прелоадер: логотип и линия дома. Показывается один раз за визит, не дольше 2,6 с; контент страницы уже в коде и виден поисковикам. -->
-<div class="zp-pre" data-zp-pre aria-hidden="true"><div class="zp-pre__box"><svg viewBox="0 0 120 120"><path d="M12 60 L60 18 L108 60 M24 50 V106 H96 V50"/></svg><img src="assets/img/logo-mark-light.webp" alt=""><div class="zp-pre__bar"><i></i></div></div></div>
-<script>(function(){var p=document.querySelector('[data-zp-pre]');try{if(/[?&]zpstatic/.test(location.search)||sessionStorage.getItem('zpPre')){p.remove();return}sessionStorage.setItem('zpPre','1')}catch(e){}var t0=Date.now(),f=0,done=function(){if(f)return;f=1;setTimeout(function(){p.classList.add('is-done');setTimeout(function(){p.remove()},600)},Math.max(0,1150-(Date.now()-t0)))};addEventListener('load',done);setTimeout(done,2600)})()</script>
-<div class="zp-ground" aria-hidden="true"></div>
+<body class="zp fsp-store" data-page="proizvodstvo">
 <a class="zp-skip" href="#main">К основному контенту</a>
 <!-- ШАПКА. Структура меню — как на текущем сайте (Дома под ключ, Реконструкция, Услуги, Наши работы, О компании) + новый пункт FSP PANEL.
      Кнопка «Дома и бани под ключ» сохранена: это сквозная ссылка на /gotovye-doma-i-bani со всех страниц. На Тильде — блок T123 на странице Header. -->
 <header class="zp-hdr" data-zp-hdr>
-  <!-- ВЕРХНЯЯ ПАНЕЛЬ: контакты, рейтинг в Яндексе, адрес, партнёр, мессенджеры. Размечена schema.org (микроданные) — Яндекс и Google видят организацию, адрес, телефон и часы работы. -->
-  <div class="zp-top" itemscope itemtype="https://schema.org/HomeAndConstructionBusiness">
-    <meta itemprop="name" content="МСК «ЗАПАД»">
-    <link itemprop="url" href="https://stroidom-mozhaisk.ru/">
-    <link itemprop="logo" href="https://static.tildacdn.com/tild3165-6435-4165-b066-643730613930/12.png">
-    <meta itemprop="openingHours" content="Mo-Fr 09:00-17:00">
-    <meta itemprop="openingHours" content="Sa 09:00-15:00">
-    <div class="zp-top__in">
-      <a class="zp-top__brand" href="index.html" aria-label="МСК «ЗАПАД» — на главную">
-        <img src="assets/img/logo-mark-light.webp" alt="Логотип МСК «ЗАПАД»" width="52" height="38">
-        <span><b>МСК «ЗАПАД»</b><small itemprop="description">Реконструкция и строительство домов в Московской Области</small></span>
-      </a>
-      <a class="zp-top__rating" href="https://yandex.ru/maps/-/CDUSFDNm" target="_blank" rel="noopener" aria-label="Рейтинг организации в Яндексе">
-        <!-- На Тильде здесь официальный виджет Яндекса: <iframe src="https://yandex.ru/sprav/widget/rating-badge/143138126996?type=rating&theme=dark" width="150" height="50" frameborder="0"></iframe> -->
-        <iframe src="https://yandex.ru/sprav/widget/rating-badge/143138126996?type=rating&amp;theme=dark" width="150" height="50" frameborder="0" title="Рейтинг в Яндексе" tabindex="-1"></iframe>
-      </a>
-      <div class="zp-top__addr" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-        <svg class="zp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <span><meta itemprop="postalCode" content="143200"><meta itemprop="addressRegion" content="Московская область">МО, г. <span itemprop="addressLocality">Можайск</span>, <span itemprop="streetAddress">ул. Вокзальная, д. 5, офис 20</span><a href="#popup:map">Как добраться?</a></span>
-      </div>
-      <a class="zp-top__partner" href="https://m-strana.ru/" target="_blank" rel="noopener"><img src="assets/img/partner-maloetazhnaya-strana.png" alt="Выставка домов «Малоэтажная страна» — официальный партнёр" width="150" height="75"></a>
-      <div class="zp-top__msg">
-        <a class="zp-top__wa" href="https://wa.me/79197233232" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.2-.2-.2-.4-.4z"/></svg></a>
-        <a class="zp-top__tg" href="https://t.me/msk_zapad" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.8 10.7c-.9.4-.9 1.3 0 1.6l4.7 1.5 1.8 5.6c.2.6.9.7 1.3.3l2.6-2.5 4.9 3.6c.6.4 1.4.1 1.6-.6L23 4.6c.2-.9-.6-1.5-1.5-1.1zM9.3 13.6l8.2-5.2-6.3 6.3-.3 3.1z"/></svg></a>
-        <a class="zp-top__max" href="https://max.ru/u/f9LHodD0cOJQKMcIEbgL0sYHIOa0cyKKsoob-PpsCXnn3unqr2PX269cxYs" target="_blank" rel="noopener" aria-label="MAX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 00-8.3 14.1L2.5 21.5l5-1.2A9.5 9.5 0 1012 2.5zm0 4.2a5.3 5.3 0 110 10.6 5.3 5.3 0 010-10.6z"/></svg></a>
-      </div>
-      <div class="zp-top__tel">
-        <a href="tel:+79917005511"><span itemprop="telephone">+7 991 700-55-11</span></a>
-        <span><i aria-hidden="true"></i>Ежедневно с 9:00 до 20:00</span>
-        <a class="zp-top__mail" href="mailto:msckzapad@yandex.ru"><span itemprop="email">msckzapad@yandex.ru</span></a>
-      </div>
-      <div class="zp-top__btns">
-        <a class="zp-tb zp-tb--call" href="#popup:call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Вам перезвонить?</a>
-        <a class="zp-tb zp-tb--rev" href="https://yandex.ru/maps/-/CDUSFDNm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Оставить отзыв</a>
-      </div>
-    </div>
-  </div>
-
   <div class="zp-hdr__bar">
     <a class="zp-logo" href="index.html" aria-label="МСК «ЗАПАД» — на главную">
       <img src="assets/img/logo-mark-light.webp" alt="" width="40" height="30">
@@ -293,118 +251,107 @@
 <!-- ПРОИЗВОДСТВО. Адрес, title, description, H1 и H2 — как на текущей странице /gotovye-doma-i-bani (там тоже HTML-блок Т131). Модели и цены — из презентации. -->
 
 <!-- fsp-catalog:start -->
-<div class="fsp-catalog" id="catalog">
+<div class="fsp-catalog fsp-catalog--hub" id="catalog">
   <div class="fsp-wrap">
-    <nav class="fsp-breadcrumb" aria-label="Хлебные крошки"><ol><li><a href="index.html">Главная</a></li><li aria-current="page">Каталог проектов</li></ol></nav>
     <section class="fsp-hero">
       <div class="fsp-hero__text">
-        <p>Технология FSP PANEL</p>
         <h1>Каталог проектов</h1>
-        <p>Готовые модульные дома, бани и эксклюзивные архитектурные проекты. Собираем на производстве в Можайске и монтируем на вашем участке.</p>
-        <a class="zp-btn zp-btn--go" href="#fsp-collections">Смотреть проекты</a>
+        <p>Дома, бани и СПА-комплексы FSP PANEL. Производим в Можайске и монтируем на вашем участке.</p>
+        <nav class="fsp-choices" aria-label="Разделы каталога"><a class="fsp-button fsp-button--primary" href="#gotovye-resheniya-fsp">Готовые решения<span class="fsp-chevron fsp-chevron--down" aria-hidden="true"></span></a><a class="fsp-button" href="#eksklyuzivnaya-seriya-fsp">Эксклюзивная серия<span class="fsp-chevron fsp-chevron--down" aria-hidden="true"></span></a></nav>
       </div>
-      <a class="fsp-hero__feature" href="fsp-house-50-loft.html">
-              <picture><source media="(min-width: 760px)" type="image/avif" srcset="assets/img/catalog/fsp-house-50-loft-day.avif"><img src="assets/img/catalog/fsp-house-50-loft-day.webp" alt="Дневной вид дома с террасой" width="1600" height="900" srcset="assets/img/catalog/fsp-house-50-loft-day-680.webp 680w, assets/img/catalog/fsp-house-50-loft-day.webp 1600w" sizes="(min-width: 800px) 58vw, 100vw" fetchpriority="high"></picture>
-              <span>FSP HOUSE-50 | LOFT<span class="fsp-arrow" aria-hidden="true"></span></span></a>
+      <figure class="fsp-hero__feature">
+              <picture><source media="(min-width: 760px)" type="image/avif" srcset="assets/img/catalog/fsp-house-50-loft-day.avif"><img src="assets/img/catalog/fsp-house-50-loft-day.webp" alt="Дневной вид дома с террасой" width="1600" height="900" srcset="assets/img/catalog/fsp-house-50-loft-day-480.webp 480w, assets/img/catalog/fsp-house-50-loft-day-800.webp 800w, assets/img/catalog/fsp-house-50-loft-day.webp 1600w" sizes="(min-width: 850px) 56vw, 94vw" fetchpriority="high"></picture>
+              <figcaption>FSP HOUSE-50 | LOFT</figcaption>
+            </figure>
     </section>
-    <div class="fsp-navigation" id="fsp-collections"><nav class="fsp-tabs" aria-label="Направления каталога"><ul><li><a href="gotovye-doma-i-bani.html" aria-current="page">Все проекты</a></li> <li><a href="gotovye-resheniya-fsp.html">Готовые решения</a></li> <li><a href="eksklyuzivnaya-seriya-fsp.html">Эксклюзивная серия</a></li></ul></nav></div>
   </div>
-  <section class="fsp-collection" aria-label="Готовые решения">
+  <div id="fsp-collections"><section class="fsp-collection" id="gotovye-resheniya-fsp" tabindex="-1" aria-label="Готовые решения">
   <div class="fsp-wrap">
-    <div class="fsp-section-head"><h2>Готовые решения</h2><a class="fsp-text-link" href="gotovye-resheniya-fsp.html">Смотреть раздел <span class="fsp-arrow" aria-hidden="true"></span></a></div>
-    <div class="fsp-grid"><article class="fsp-card" id="house-5x6">
-  <div class="fsp-card__visual"><a class="fsp-card__image-link" href="fsp-dom-5x6.html"><div class="fsp-mode__layer"><img src="assets/img/house56-ext.webp" alt="Дом 5×6, визуализация" width="1536" height="1024" loading="lazy" decoding="async"></div></a></div>
-  <a class="fsp-card__body" href="fsp-dom-5x6.html">
-      <p class="fsp-card__type">Модульный дом</p>
-      <h3>Дом 5×6</h3>
-      <p class="fsp-card__specs">30 м² <span aria-hidden="true">·</span> 5 × 6 м</p>
-      <div class="fsp-card__bottom"><strong>от 1 950 000 ₽</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+    <div class="fsp-section-head"><h2>Готовые решения</h2><p>Модульные дома и бани под ключ.</p></div>
+    <div class="fsp-grid fsp-grid--five"><article class="fsp-card" id="house-5x6">
+  <div class="fsp-card__visual"><div class="fsp-mode__layer"><img src="assets/img/house56-ext.webp" alt="Дом 5×6, визуализация" width="1536" height="1024" srcset="assets/img/catalog/house56-ext-480.webp 480w, assets/img/catalog/house56-ext-800.webp 800w, assets/img/house56-ext.webp 1536w" sizes="(min-width: 1280px) 19vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></div></div>
+  <div class="fsp-card__body">
+    <h3><a class="fsp-card__link" href="fsp-dom-5x6.html">Дом 5×6</a></h3>
+    <p class="fsp-card__specs">30 м² <span aria-hidden="true">·</span> 5 × 6 м</p>
+    <div class="fsp-card__bottom"><strong>от 1 950 000 ₽</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article> <article class="fsp-card" id="house-5x12">
-  <div class="fsp-card__visual"><a class="fsp-card__image-link" href="fsp-dom-5x12.html"><div class="fsp-mode__layer"><img src="assets/img/house512-ext.webp" alt="Дом 5×12, визуализация" width="1448" height="1086" loading="lazy" decoding="async"></div></a></div>
-  <a class="fsp-card__body" href="fsp-dom-5x12.html">
-      <p class="fsp-card__type">Модульный дом</p>
-      <h3>Дом 5×12</h3>
-      <p class="fsp-card__specs">60 м² <span aria-hidden="true">·</span> 5 × 12 м</p>
-      <div class="fsp-card__bottom"><strong>от 3 900 000 ₽</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+  <div class="fsp-card__visual"><div class="fsp-mode__layer"><img src="assets/img/house512-ext.webp" alt="Дом 5×12, визуализация" width="1448" height="1086" srcset="assets/img/catalog/house512-ext-480.webp 480w, assets/img/catalog/house512-ext-800.webp 800w, assets/img/house512-ext.webp 1448w" sizes="(min-width: 1280px) 19vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></div></div>
+  <div class="fsp-card__body">
+    <h3><a class="fsp-card__link" href="fsp-dom-5x12.html">Дом 5×12</a></h3>
+    <p class="fsp-card__specs">60 м² <span aria-hidden="true">·</span> 5 × 12 м</p>
+    <div class="fsp-card__bottom"><strong>от 3 900 000 ₽</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article> <article class="fsp-card" id="bath-5x6">
-  <div class="fsp-card__visual"><a class="fsp-card__image-link" href="fsp-banya-5x6.html"><div class="fsp-mode__layer"><img src="assets/img/bath56-ext.webp" alt="Баня 5×6, визуализация" width="1448" height="1086" loading="lazy" decoding="async"></div></a></div>
-  <a class="fsp-card__body" href="fsp-banya-5x6.html">
-      <p class="fsp-card__type">Модульная баня</p>
-      <h3>Баня 5×6</h3>
-      <p class="fsp-card__specs">30 м² <span aria-hidden="true">·</span> 5 × 6 м</p>
-      <div class="fsp-card__bottom"><strong>от 1 990 000 ₽</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+  <div class="fsp-card__visual"><div class="fsp-mode__layer"><img src="assets/img/bath56-ext.webp" alt="Баня 5×6, визуализация" width="1448" height="1086" srcset="assets/img/catalog/bath56-ext-480.webp 480w, assets/img/catalog/bath56-ext-800.webp 800w, assets/img/bath56-ext.webp 1448w" sizes="(min-width: 1280px) 19vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></div></div>
+  <div class="fsp-card__body">
+    <h3><a class="fsp-card__link" href="fsp-banya-5x6.html">Баня 5×6</a></h3>
+    <p class="fsp-card__specs">30 м² <span aria-hidden="true">·</span> 5 × 6 м</p>
+    <div class="fsp-card__bottom"><strong>от 1 990 000 ₽</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article> <article class="fsp-card" id="bath-2x6">
-  <div class="fsp-card__visual"><a class="fsp-card__image-link" href="fsp-banya-2-5x6.html"><div class="fsp-mode__layer"><img src="assets/img/bath256-ext.webp" alt="Баня 2,5×6, визуализация" width="1448" height="1086" loading="lazy" decoding="async"></div></a></div>
-  <a class="fsp-card__body" href="fsp-banya-2-5x6.html">
-      <p class="fsp-card__type">Модульная баня</p>
-      <h3>Баня 2,5×6</h3>
-      <p class="fsp-card__specs">15 м² <span aria-hidden="true">·</span> 2,5 × 6 м</p>
-      <div class="fsp-card__bottom"><strong>от 990 000 ₽</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+  <div class="fsp-card__visual"><div class="fsp-mode__layer"><img src="assets/img/bath256-ext.webp" alt="Баня 2,5×6, визуализация" width="1448" height="1086" srcset="assets/img/catalog/bath256-ext-480.webp 480w, assets/img/catalog/bath256-ext-800.webp 800w, assets/img/bath256-ext.webp 1448w" sizes="(min-width: 1280px) 19vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></div></div>
+  <div class="fsp-card__body">
+    <h3><a class="fsp-card__link" href="fsp-banya-2-5x6.html">Баня 2,5×6</a></h3>
+    <p class="fsp-card__specs">15 м² <span aria-hidden="true">·</span> 2,5 × 6 м</p>
+    <div class="fsp-card__bottom"><strong>от 990 000 ₽</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article> <article class="fsp-card" id="bath-5x8">
-  <div class="fsp-card__visual"><a class="fsp-card__image-link" href="fsp-banya-4-9x7-7.html"><div class="fsp-mode__layer"><img src="assets/img/bath49-ext.webp" alt="Баня 4,9×7,7, визуализация" width="1400" height="1050" loading="lazy" decoding="async"></div></a></div>
-  <a class="fsp-card__body" href="fsp-banya-4-9x7-7.html">
-      <p class="fsp-card__type">Модульная баня</p>
-      <h3>Баня 4,9×7,7</h3>
-      <p class="fsp-card__specs">38 м² <span aria-hidden="true">·</span> 4,9 × 7,7 м</p>
-      <div class="fsp-card__bottom"><strong>от 2 680 000 ₽</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+  <div class="fsp-card__visual"><div class="fsp-mode__layer"><img src="assets/img/bath49-ext.webp" alt="Баня 4,9×7,7, визуализация" width="1400" height="1050" srcset="assets/img/catalog/bath49-ext-480.webp 480w, assets/img/catalog/bath49-ext-800.webp 800w, assets/img/bath49-ext.webp 1400w" sizes="(min-width: 1280px) 19vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></div></div>
+  <div class="fsp-card__body">
+    <h3><a class="fsp-card__link" href="fsp-banya-4-9x7-7.html">Баня 4,9×7,7</a></h3>
+    <p class="fsp-card__specs">38 м² <span aria-hidden="true">·</span> 4,9 × 7,7 м</p>
+    <div class="fsp-card__bottom"><strong>от 2 680 000 ₽</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article></div>
   </div>
-</section>
-  <section class="fsp-collection fsp-collection--exclusive" aria-label="Эксклюзивная серия">
+</section><section class="fsp-collection fsp-collection--exclusive" id="eksklyuzivnaya-seriya-fsp" tabindex="-1" aria-label="Эксклюзивная серия">
   <div class="fsp-wrap">
-    <div class="fsp-section-head"><h2>Эксклюзивная серия</h2><a class="fsp-text-link" href="eksklyuzivnaya-seriya-fsp.html">Смотреть раздел <span class="fsp-arrow" aria-hidden="true"></span></a></div>
+    <div class="fsp-section-head"><h2>Эксклюзивная серия</h2><p>Авторские дома и частные СПА-комплексы.</p></div>
     <div class="fsp-grid"><article class="fsp-card" id="fsp-house-30">
-  <div class="fsp-card__visual"><a class="fsp-card__image-link" href="fsp-house-30.html"><div class="fsp-mode__layer"><img src="assets/img/fsp30-trad-std-main.webp" alt="FSP HOUSE-30, общий вид, традиционная · стандарт" width="1536" height="864" loading="lazy" decoding="async"></div></a></div>
-  <a class="fsp-card__body" href="fsp-house-30.html">
-      <p class="fsp-card__type">Архитектурный дом</p>
-      <h3>FSP HOUSE-30</h3>
-      <p class="fsp-card__specs">30 м² <span aria-hidden="true">·</span> 5 × 6 м</p>
-      <div class="fsp-card__bottom"><strong>от 2 400 000 ₽</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+  <div class="fsp-card__visual"><div class="fsp-mode__layer"><img src="assets/img/fsp30-trad-std-main.webp" alt="FSP HOUSE-30, общий вид, традиционная · стандарт" width="1536" height="864" srcset="assets/img/catalog/fsp30-trad-std-main-480.webp 480w, assets/img/catalog/fsp30-trad-std-main-800.webp 800w, assets/img/fsp30-trad-std-main.webp 1536w" sizes="(min-width: 1280px) 31vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></div></div>
+  <div class="fsp-card__body">
+    <h3><a class="fsp-card__link" href="fsp-house-30.html">FSP HOUSE-30</a></h3>
+    <p class="fsp-card__specs">30 м² <span aria-hidden="true">·</span> 5 × 6 м</p>
+    <div class="fsp-card__bottom"><strong>от 2 400 000 ₽</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article> <article class="fsp-card" id="fsp-house-50-loft">
   <div class="fsp-card__visual"><div class="fsp-mode" data-fsp-mode="day">
-      <a class="fsp-card__image-link" href="fsp-house-50-loft.html"><div class="fsp-mode__layer"><picture><source media="(min-width: 760px)" type="image/avif" srcset="assets/img/catalog/fsp-house-50-loft-day.avif"><img src="assets/img/catalog/fsp-house-50-loft-day.webp" alt="Дневной вид дома с террасой" width="1600" height="900" srcset="assets/img/catalog/fsp-house-50-loft-day-680.webp 680w, assets/img/catalog/fsp-house-50-loft-day.webp 1600w" sizes="(min-width: 1360px) 25vw, (min-width: 1000px) 33vw, (min-width: 540px) 50vw, 100vw" loading="lazy" decoding="async"></picture></div><div class="fsp-mode__layer fsp-mode__night" aria-hidden="true"><img src="assets/img/catalog/fsp-house-50-loft-night.webp" alt="Дом с архитектурной подсветкой вечером" width="1600" height="900" srcset="assets/img/catalog/fsp-house-50-loft-night-680.webp 680w, assets/img/catalog/fsp-house-50-loft-night.webp 1600w" sizes="(min-width: 1360px) 25vw, (min-width: 1000px) 33vw, (min-width: 540px) 50vw, 100vw" loading="lazy" decoding="async"></div></a>
+      <div class="fsp-mode__layer"><img src="assets/img/catalog/fsp-house-50-loft-day.webp" alt="Дневной вид дома с террасой" width="1600" height="900" srcset="assets/img/catalog/fsp-house-50-loft-day-480.webp 480w, assets/img/catalog/fsp-house-50-loft-day-800.webp 800w, assets/img/catalog/fsp-house-50-loft-day.webp 1600w" sizes="(min-width: 1280px) 31vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></div>
+      <div class="fsp-mode__layer fsp-mode__night" aria-hidden="true"></div>
+      <template data-fsp-night><img src="assets/img/catalog/fsp-house-50-loft-night.webp" alt="Дом с архитектурной подсветкой вечером" width="1600" height="900" srcset="assets/img/catalog/fsp-house-50-loft-night-480.webp 480w, assets/img/catalog/fsp-house-50-loft-night-800.webp 800w, assets/img/catalog/fsp-house-50-loft-night.webp 1600w" sizes="(min-width: 1280px) 31vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></template>
       <div class="fsp-mode__switch" role="group" aria-label="Освещение проекта FSP HOUSE-50 | LOFT" hidden>
         <button type="button" data-fsp-view="day" aria-pressed="true"><span aria-hidden="true">☀</span> День</button>
         <button type="button" data-fsp-view="night" aria-pressed="false"><span aria-hidden="true">☽</span> Ночь</button>
       </div>
+      <p class="fsp-sr" role="status" data-fsp-mode-status></p>
     </div></div>
-  <a class="fsp-card__body" href="fsp-house-50-loft.html">
-      <p class="fsp-card__type">Одноэтажный дом</p>
-      <h3>FSP HOUSE-50 | LOFT</h3>
-      <p class="fsp-card__specs">50 м² <span aria-hidden="true">·</span> 5 × 10 м</p>
-      <div class="fsp-card__bottom"><strong>Стоимость по запросу</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+  <div class="fsp-card__body">
+    <h3><a class="fsp-card__link" href="fsp-house-50-loft.html"><span class="fsp-model-name">FSP HOUSE-50</span> <span class="fsp-model-name">| LOFT</span></a></h3>
+    <p class="fsp-card__specs">50 м² <span aria-hidden="true">·</span> 5 × 10 м</p>
+    <div class="fsp-card__bottom"><strong>от 3 890 000 ₽</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article> <article class="fsp-card" id="fsp-spa-30">
   <div class="fsp-card__visual"><div class="fsp-mode" data-fsp-mode="day">
-      <a class="fsp-card__image-link" href="fsp-spa-30.html"><div class="fsp-mode__layer"><picture><source media="(min-width: 760px)" type="image/avif" srcset="assets/img/catalog/fsp-spa-30-day.avif"><img src="assets/img/catalog/fsp-spa-30-day.webp" alt="СПА-павильон с двумя купелями на веранде днём" width="1536" height="1024" srcset="assets/img/catalog/fsp-spa-30-day-680.webp 680w, assets/img/catalog/fsp-spa-30-day.webp 1536w" sizes="(min-width: 1360px) 25vw, (min-width: 1000px) 33vw, (min-width: 540px) 50vw, 100vw" loading="lazy" decoding="async"></picture></div><div class="fsp-mode__layer fsp-mode__night" aria-hidden="true"><img src="assets/img/catalog/fsp-spa-30-night.webp" alt="СПА-павильон с архитектурной подсветкой вечером" width="1536" height="1024" srcset="assets/img/catalog/fsp-spa-30-night-680.webp 680w, assets/img/catalog/fsp-spa-30-night.webp 1536w" sizes="(min-width: 1360px) 25vw, (min-width: 1000px) 33vw, (min-width: 540px) 50vw, 100vw" loading="lazy" decoding="async"></div></a>
+      <div class="fsp-mode__layer"><img src="assets/img/catalog/fsp-spa-30-day.webp" alt="СПА-павильон с двумя купелями на веранде днём" width="1536" height="1024" srcset="assets/img/catalog/fsp-spa-30-day-480.webp 480w, assets/img/catalog/fsp-spa-30-day-800.webp 800w, assets/img/catalog/fsp-spa-30-day.webp 1536w" sizes="(min-width: 1280px) 31vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></div>
+      <div class="fsp-mode__layer fsp-mode__night" aria-hidden="true"></div>
+      <template data-fsp-night><img src="assets/img/catalog/fsp-spa-30-night.webp" alt="СПА-павильон с архитектурной подсветкой вечером" width="1536" height="1024" srcset="assets/img/catalog/fsp-spa-30-night-480.webp 480w, assets/img/catalog/fsp-spa-30-night-800.webp 800w, assets/img/catalog/fsp-spa-30-night.webp 1536w" sizes="(min-width: 1280px) 31vw, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw" loading="lazy" decoding="async"></template>
       <div class="fsp-mode__switch" role="group" aria-label="Освещение проекта FSP SPA-30" hidden>
         <button type="button" data-fsp-view="day" aria-pressed="true"><span aria-hidden="true">☀</span> День</button>
         <button type="button" data-fsp-view="night" aria-pressed="false"><span aria-hidden="true">☽</span> Ночь</button>
       </div>
+      <p class="fsp-sr" role="status" data-fsp-mode-status></p>
     </div></div>
-  <a class="fsp-card__body" href="fsp-spa-30.html">
-      <p class="fsp-card__type">Частный СПА-комплекс</p>
-      <h3>FSP SPA-30</h3>
-      <p class="fsp-card__specs">30 м² <span aria-hidden="true">·</span> 5 × 6 м</p>
-      <div class="fsp-card__bottom"><strong>Стоимость по запросу</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+  <div class="fsp-card__body">
+    <h3><a class="fsp-card__link" href="fsp-spa-30.html">FSP SPA-30</a></h3>
+    <p class="fsp-card__specs">30 м² <span aria-hidden="true">·</span> 5 × 6 м</p>
+    <div class="fsp-card__bottom"><strong>от 1 850 000 ₽</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article></div>
   </div>
-</section>
+</section></div>
 </div>
 <!-- fsp-catalog:end -->
-<div class="zp-wrap zp-subnav" data-zp-subnav>
-  <div class="zp-subnav__in">
-    <a href="#catalog">Модели</a><a href="#harakter">Варианты бани</a><a href="#gotovym">Как это работает</a><a href="#komplektacii">Комплектации</a><a href="#zakaz">На заказ</a><a href="#tehnologiya">Технология</a><a href="#obekty">Объекты</a><a href="#biznes">Для бизнеса</a><a href="#faq">Вопросы</a>
-  </div>
-</div>
-
 <!-- ============ ХАРАКТЕР БАНИ: выбор по клику ============ -->
 <section class="zp-sec zp-sec--tight" id="harakter">
   <div class="zp-wrap">
@@ -432,8 +379,8 @@
       </div>
       <div class="zp-conf__card">
         <!-- 3D-баня из CSS: деревянный фронтон с двумя высокими окнами, как у моделей каталога. Поворот мышкой или стрелками. -->
-        <div class="zp-conf__house zp-b3d" data-zp-b3d aria-hidden="true">
-          <div class="zp-b3d__scene">
+        <div class="zp-conf__house zp-b3d" data-zp-b3d>
+          <div class="zp-b3d__scene" aria-hidden="true">
             <div class="zp-b3d__obj">
               <div class="zp-b3d__ground"></div>
               <!-- интерьер: виден в разрезе и сверху -->
@@ -463,7 +410,7 @@
               <div class="zp-b3d__chim"><i></i><i></i><i></i><i></i><b class="zp-b3d__smoke"><s></s><s></s><s></s></b></div>
             </div>
           </div>
-          <div class="zp-b3d__tags">
+          <div class="zp-b3d__tags" aria-hidden="true">
             <span class="zp-b3d__lbl" data-pos="0,-150,-118" data-k="par">Парная</span>
             <span class="zp-b3d__lbl" data-pos="0,-86,96">Комната отдыха</span>
             <span class="zp-b3d__lbl" data-pos="55,-104,-72" data-k="pech">Печь</span>
@@ -779,7 +726,7 @@
       <h2 class="zp-h2" data-zp-split>Посёлок, глэмпинг или база отдыха: начните с одного дома</h2>
       <p class="zp-lead">Поставьте один дом или баню образцом в посёлке, а партию запустите, когда увидите результат. Прикиньте свой посёлок: выберите модель и количество.</p>
     </div>
-    <div class="zp-calc" data-zp-calc>
+    <div class="zp-calc" data-zp-calc data-zp-calc-prices="{&quot;house-5x6&quot;:1950000,&quot;house-5x12&quot;:3900000,&quot;bath-5x6&quot;:1990000,&quot;bath-2x6&quot;:990000,&quot;bath-5x8&quot;:2680000}">
       <div class="zp-calc__box">
         <div class="zp-chips" role="radiogroup" aria-label="Модель">
           <label class="zp-chip">
@@ -1079,12 +1026,6 @@
     </div>
   </div>
 </footer>
-
-<div class="zp-dock" data-zp-dock>
-  <a href="tel:+79917005511" aria-label="Позвонить"><svg class="zp-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a>
-  <a href="https://wa.me/79197233232" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.8-1.8c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.4c.1.2 1.7 2.6 4.1 3.6 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.2-.2-.2-.4-.4z"/></svg></a>
-  <a href="#popup:call">Рассчитать стоимость</a>
-</div>
 
 <!-- ВСПЛЫВАЮЩАЯ ФОРМА (демо). На Тильде кнопки с href="#popup:call" откроют ваш существующий попап с рабочей формой — этот блок переносить не нужно. -->
 <div class="zp-modal" data-zp-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Заявка на расчёт">

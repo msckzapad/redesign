@@ -433,11 +433,10 @@
 
   /* ---------- калькулятор посёлка ---------- */
   $$('[data-zp-calc]').forEach(function (root) {
-    var PRICE = { 'house-5x6': 2210000, 'house-5x12': 4550000, 'bath-2x6': 1150000, 'bath-5x6': 2250000, 'bath-5x8': 3040000 };
+    var PRICE = JSON.parse(root.dataset.zpCalcPrices || '{}');
     var range = $('[data-zp-calc-range]', root), nOut = $('[data-zp-calc-n]', root), sum = $('[data-zp-calc-sum]', root), time = $('[data-zp-calc-time]', root), plots = $('[data-zp-plots]', root);
     var HOUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 12h3v9h14v-9h3z"/></svg>';
-    plots.innerHTML = Array.apply(null, Array(100)).map(function (_, i) { return '<i style="--i:' + i + '">' + HOUSE + '</i>'; }).join('');
-    var cells = $$('i', plots);
+    var cells = [];
     function pace(n) {
       if (n <= 15) return [Math.ceil(n / 5), Math.ceil(n / 4)];
       if (n < 50) return [Math.ceil(n / 10), Math.ceil(n / 5)];
@@ -447,7 +446,7 @@
     function render() {
       var n = +range.value, id = ($('input[name="zp-calc-m"]:checked', root) || {}).value, total = PRICE[id] * n;
       nOut.textContent = n;
-      sum.textContent = 'от ' + (total >= 1e9 ? (total / 1e9).toFixed(2).replace('.', ',') + ' млрд ₽' : (total / 1e6).toFixed(total >= 1e7 ? 0 : 1).replace('.', ',') + ' млн ₽');
+      sum.textContent = Number.isFinite(total) ? 'от ' + total.toLocaleString('ru-RU') + ' ₽' : 'Стоимость по запросу';
       var p = pace(n);
       var gen = p[1] + ' ' + (p[1] % 10 === 1 && p[1] % 100 !== 11 ? 'месяца' : 'месяцев');   /* «около 3 месяцев» */
       time.textContent = p[0] === p[1] ? 'около ' + gen : p[0] + '–' + mon(p[1]);
@@ -455,6 +454,11 @@
     }
     root.addEventListener('input', render);
     render();
+    onView(root, function () {
+      plots.innerHTML = Array.apply(null, Array(100)).map(function (_, i) { return '<i style="--i:' + i + '">' + HOUSE + '</i>'; }).join('');
+      cells = $$('i', plots);
+      render();
+    }, { rootMargin: '200px 0px' });
   });
 
   /* ---------- ночной посёлок: окна загораются по очереди ---------- */
@@ -553,15 +557,15 @@
 
   /* ---------- 3D-баня: поворот мышкой/пальцем и стрелками ---------- */
   $$('[data-zp-b3d]').forEach(function (box) {
-    var obj = $('.zp-b3d__obj', box), ry = -35, rx = -13, drag = null, auto = !reduced, vis = false, tw = 0;
+    var obj = $('.zp-b3d__obj', box), ry = -35, rx = -13, drag = null, auto = !reduced, tw = 0, rotation = 0;
     var lbls = $$('.zp-b3d__lbl', box), VIEW_RX = { out: -13, cut: -34, top: -88 };
     /* подписи лежат плоским слоем поверх модели: точку из 3D пересчитываем в координаты экрана,
        поэтому подпись никогда не прячется за стенами и полками */
     var scene = $('.zp-b3d__scene', box), PERSP = 1200;
     function set() {
+      var W = box.clientWidth, H = box.clientHeight, cs = getComputedStyle(scene), m = /matrix\(([^,]+)/.exec(cs.transform), s = m ? +m[1] : 1;
       obj.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
       if (!lbls.length) return;
-      var W = box.clientWidth, H = box.clientHeight, cs = getComputedStyle(scene), m = /matrix\(([^,]+)/.exec(cs.transform), s = m ? +m[1] : 1;
       var cx = W / 2, cy = parseFloat(cs.top) || H * .66, ox = W / 2, oy = H * .3;
       var a = rx * Math.PI / 180, b = ry * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
       lbls.forEach(function (l) {
@@ -611,8 +615,22 @@
         auto = false; box.classList.add('is-used'); tween(rx, ry + 45 * +b.dataset.zpRot);
       });
     });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(box); else vis = true;
-    (function tick() { if (auto && vis && !drag && box.dataset.view !== 'top') { ry += .14; set(); } requestAnimationFrame(tick); })();
+    function tick() {
+      rotation = 0;
+      if (!auto || drag || box.dataset.view === 'top') return;
+      ry += .14;
+      set();
+      rotation = requestAnimationFrame(tick);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (entries) {
+      var visible = entries[0].isIntersecting;
+      box.classList.toggle('is-visible', visible && !reduced);
+      if (visible && auto && !rotation) rotation = requestAnimationFrame(tick);
+      if (!visible && rotation) {
+        cancelAnimationFrame(rotation);
+        rotation = 0;
+      }
+    }).observe(box);
   });
 
   /* ---------- формы и всплывающее окно ----------

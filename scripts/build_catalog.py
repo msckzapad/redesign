@@ -18,6 +18,9 @@ PRICE_LABEL = re.compile(
 )
 HOME_SPOTS = re.compile(r'<!-- fsp-home-spots:start -->.*?<!-- fsp-home-spots:end -->', re.S)
 HOME_CARDS = re.compile(r'<!-- fsp-home-cards:start -->.*?<!-- fsp-home-cards:end -->', re.S)
+HEADER_TOP = re.compile(r'(<header\b[^>]*>).*?(?=<div class="zp-hdr__bar">)', re.S)
+
+
 def e(value):
     return escape(str(value), quote=True)
 
@@ -43,36 +46,36 @@ def cover(project):
     return next((image for image in project['media'] if image.get('cover')), project['media'][0])
 
 
-def image_markup(image, sizes, *, priority=False, fallback_alt=''):
+def image_markup(image, sizes, *, priority=False):
     source = image['src']
-    small = image.get('small')
-    srcset = f' srcset="{e(small)} {image.get("smallWidth", 680)}w, {e(source)} {image["width"]}w" sizes="{e(sizes)}"' if small else ''
+    candidates = [(image.get('thumbnail'), 480), (image.get('small'), image.get('smallWidth', 680)),
+                  (source, image['width'])]
+    sources = ', '.join(f'{e(url)} {width}w' for url,width in candidates if url)
+    srcset = f' srcset="{sources}" sizes="{e(sizes)}"' if image.get('thumbnail') or image.get('small') else ''
     load = ' fetchpriority="high"' if priority else ' loading="lazy" decoding="async"'
-    alt = image.get('alt') or fallback_alt
-    img = (f'<img src="{e(source)}" alt="{e(alt)}" width="{image["width"]}" '
+    img = (f'<img src="{e(source)}" alt="{e(image["alt"])}" width="{image["width"]}" '
            f'height="{image["height"]}"{srcset}{load}>')
-    if image.get('avif'):
-        # Keep the responsive WebP candidates on narrow screens.
+    if priority and image.get('avif'):
+        # Cards and galleries use responsive WebP candidates instead of a full-size cover.
         return f'<picture><source media="(min-width: 760px)" type="image/avif" srcset="{e(image["avif"])}">{img}</picture>'
     return img
 
 
-def project_visual(project, sizes, *, priority=False, destination=None):
+def project_visual(project, sizes, *, priority=False):
     day = image_markup(cover(project), sizes, priority=priority)
     night = next((img for img in project['media'] if img.get('mode')=='night'), None)
     day = f'<div class="fsp-mode__layer">{day}</div>'
     if not night:
-        return f'<a class="fsp-card__image-link" href="{destination}">{day}</a>' if destination else day
-    alternate = f'<div class="fsp-mode__layer fsp-mode__night" aria-hidden="true">{image_markup(night,sizes)}</div>'
-    layers = day + alternate
-    if destination:
-        layers = f'<a class="fsp-card__image-link" href="{destination}">{layers}</a>'
+        return day
     return f'''<div class="fsp-mode" data-fsp-mode="day">
-      {layers}
+      {day}
+      <div class="fsp-mode__layer fsp-mode__night" aria-hidden="true"></div>
+      <template data-fsp-night>{image_markup(night,sizes)}</template>
       <div class="fsp-mode__switch" role="group" aria-label="Освещение проекта {e(project['name'])}" hidden>
         <button type="button" data-fsp-view="day" aria-pressed="true"><span aria-hidden="true">☀</span> День</button>
         <button type="button" data-fsp-view="night" aria-pressed="false"><span aria-hidden="true">☽</span> Ночь</button>
       </div>
+      <p class="fsp-sr" role="status" data-fsp-mode-status></p>
     </div>'''
 
 
@@ -90,6 +93,13 @@ def href(slug):
     return e(slug) + '.html'
 
 
+def project_name(name):
+    if ' | ' not in name:
+        return e(name)
+    model, series = name.split(' | ', 1)
+    return f'<span class="fsp-model-name">{e(model)}</span> <span class="fsp-model-name">| {e(series)}</span>'
+
+
 class Catalog:
     def __init__(self, data, root_page):
         self.data = data
@@ -99,7 +109,8 @@ class Catalog:
         self.categories = {item['id']:item for item in data['categories']}
         self.by_id = {item['id']:item for item in data['projects']}
         self.pages = set()
-        self.header = self.slice_shared(root_page, 'header')
+        self.aliases = set()
+        self.header = HEADER_TOP.sub(r'\1\n  ', self.slice_shared(root_page, 'header'), count=1)
         self.footer = self.slice_shared(root_page, 'footer')
         self.validate()
         self.projects = sorted((p for p in self.by_id.values() if self.is_visible(p)),
@@ -135,7 +146,7 @@ class Catalog:
             if not project.get('media'):
                 raise ValueError(f'Добавьте обложку для {project["id"]} или временно скройте его.')
             for img in project['media']:
-                for key in ('src','small','avif'):
+                for key in ('src','small','thumbnail','avif'):
                     src = img.get(key)
                     if src and (not src.startswith('assets/') or not (ROOT/src).is_file()):
                         raise ValueError(f'Не найдено изображение {src}')
@@ -162,7 +173,7 @@ class Catalog:
             if project.get('menu'):
                 img = cover(project)
                 cards.append(
-                    f'<a class="zp-mod" href="{href(project["slug"])}"><img src="{e(img.get("small", img["src"]))}" alt="" loading="lazy">'
+                    f'<a class="zp-mod" href="{href(project["slug"])}"><img src="{e(img["src"])}" alt="" loading="lazy">'
                     f'<b>{e(project["name"])}</b><span data-fsp-price="{e(project["id"])}">{e(price(project))}</span></a>'
                 )
         return MENU.sub(lambda m: m[1]+'\n                '+'\n                '.join(cards)+'\n              '+m[2], page, count=1)
@@ -190,7 +201,7 @@ class Catalog:
             active = ' is-on' if i == 0 else ''
             cards.append(
                 f'<article class="zp-sel__pane zp-mcard2{active}" data-pane="{pid}">'
-                f'<img src="{e(img.get("small",img["src"]))}" alt="{e(img["alt"])}" loading="lazy">'
+                f'<img src="{e(img["src"])}" alt="{e(img["alt"])}" loading="lazy">'
                 f'<div><b>{title} · {e(p["area"])}</b><p>{e(p.get("homeSummary",p["summary"]))}</p>'
                 f'<p class="zp-mcard2__price" data-fsp-price="{pid}">{e(price(p))}</p>'
                 f'<a class="zp-link" href="{href(p["slug"])}">Подробнее</a></div></article>'
@@ -200,52 +211,39 @@ class Catalog:
         return HOME_CARDS.sub(lambda _: '<!-- fsp-home-cards:start -->\n        '+
                               '\n        '.join(cards)+'\n        <!-- fsp-home-cards:end -->', page, count=1)
 
-    def breadcrumb(self, links):
-        items = ['<li><a href="index.html">Главная</a></li>']
-        items.extend(
-            f'<li><a href="{href(link)}">{e(name)}</a></li>' if link else f'<li aria-current="page">{e(name)}</li>'
-            for name,link in links
-        )
-        return '<nav class="fsp-breadcrumb" aria-label="Хлебные крошки"><ol>'+''.join(items)+'</ol></nav>'
+    def section_links(self):
+        links = []
+        for group in self.groups.values():
+            if self.in_group(group['id']):
+                variant = ' fsp-button--primary' if group['id']=='ready' else ''
+                links.append(f'<a class="fsp-button{variant}" href="#{e(group["slug"])}">{e(group["name"])}'
+                             '<span class="fsp-chevron fsp-chevron--down" aria-hidden="true"></span></a>')
+        return '<nav class="fsp-choices" aria-label="Разделы каталога">'+''.join(links)+'</nav>' if links else ''
 
-    @staticmethod
-    def tabs(links, current, label):
-        def link(item):
-            slug,name = item
-            state = ' aria-current="page"' if slug==current else ''
-            return f'<li><a href="{href(slug)}"{state}>{e(name)}</a></li>'
-        return f'<nav class="fsp-tabs" aria-label="{e(label)}"><ul>{class_items(links,link)}</ul></nav>'
-
-    def nav(self, current, exclusive=False):
-        primary = [(self.main,'Все проекты')]
-        primary.extend((g['slug'],g['name']) for g in self.groups.values() if self.in_group(g['id']))
-        category_links = [(self.groups['exclusive']['slug'],'Все проекты')]
-        category_links.extend((c['slug'],c['name']) for c in self.categories.values()
-                              if c['group']=='exclusive' and self.in_category(c['id']))
-        return (self.tabs(primary,current,'Направления каталога')+
-                (self.tabs(category_links,current,'Категории эксклюзивной серии') if exclusive else ''))
-
-    def card(self, project, ids=False):
+    def card(self, project, ids=False, exclusive=False, heading='h3'):
         destination = href(project['slug'])
-        visual = project_visual(project,'(min-width: 1360px) 25vw, (min-width: 1000px) 33vw, (min-width: 540px) 50vw, 100vw',destination=destination)
+        wide_size = '19vw' if not exclusive else '31vw'
+        sizes = f'(min-width: 1280px) {wide_size}, (min-width: 950px) 31vw, (min-width: 570px) 47vw, 94vw'
+        visual = project_visual(project,sizes)
         anchor = f' id="{e(project["id"])}"' if ids else ''
         details = ' <span aria-hidden="true">·</span> '.join(e(x) for x in (project.get('area'),project.get('size')) if x)
         return f'''<article class="fsp-card"{anchor}>
   <div class="fsp-card__visual">{visual}</div>
-  <a class="fsp-card__body" href="{destination}">
-      <p class="fsp-card__type">{e(project['productType'])}</p>
-      <h3>{e(project['name'])}</h3>
-      <p class="fsp-card__specs">{details}</p>
-      <div class="fsp-card__bottom"><strong>{e(price(project))}</strong><span>Подробнее <span class="fsp-arrow" aria-hidden="true"></span></span></div>
-  </a>
+  <div class="fsp-card__body">
+    <{heading}><a class="fsp-card__link" href="{destination}">{project_name(project['name'])}</a></{heading}>
+    <p class="fsp-card__specs">{details}</p>
+    <div class="fsp-card__bottom"><strong>{e(price(project))}</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+  </div>
 </article>'''
 
-    def collection(self, title, projects, *, exclusive=False, ids=False, all_link=None):
-        more = f'<a class="fsp-text-link" href="{href(all_link)}">Смотреть раздел <span class="fsp-arrow" aria-hidden="true"></span></a>' if all_link else ''
-        return f'''<section class="fsp-collection{" fsp-collection--exclusive" if exclusive else ""}" aria-label="{e(title)}">
+    def collection(self, title, projects, *, exclusive=False, section_id=None, subtitle=None):
+        target = f' id="{e(section_id)}" tabindex="-1"' if section_id else ''
+        description = f'<p>{e(subtitle)}</p>' if subtitle else ''
+        columns = ' fsp-grid--five' if not exclusive and len(projects)==5 else ''
+        return f'''<section class="fsp-collection{" fsp-collection--exclusive" if exclusive else ""}"{target} aria-label="{e(title)}">
   <div class="fsp-wrap">
-    <div class="fsp-section-head"><h2>{e(title)}</h2>{more}</div>
-    <div class="fsp-grid">{class_items(projects,lambda project:self.card(project,ids))}</div>
+    <div class="fsp-section-head"><h2>{e(title)}</h2>{description}</div>
+    <div class="fsp-grid{columns}">{class_items(projects, lambda project:self.card(project, bool(section_id), exclusive))}</div>
   </div>
 </section>'''
 
@@ -253,38 +251,43 @@ class Catalog:
         feature = self.featured()
         photo = ''
         if feature:
-            photo = f'''<a class="fsp-hero__feature" href="{href(feature['slug'])}">
-              {image_markup(cover(feature),'(min-width: 800px) 58vw, 100vw',priority=True)}
-              <span>{e(feature['name'])}<span class="fsp-arrow" aria-hidden="true"></span></span></a>'''
-        ready = self.in_group('ready')
-        exclusive = self.in_group('exclusive')
-        return f'''<div class="fsp-catalog" id="catalog">
+            photo = f'''<figure class="fsp-hero__feature">
+              {image_markup(cover(feature),'(min-width: 850px) 56vw, 94vw',priority=True)}
+              <figcaption>{e(feature['name'])}</figcaption>
+            </figure>'''
+        sections = []
+        for group in self.groups.values():
+            projects = self.in_group(group['id'])
+            if projects:
+                sections.append(self.collection(group['name'], projects, exclusive=group['id']=='exclusive',
+                                                section_id=group['slug'], subtitle=group['subtitle']))
+        return f'''<div class="fsp-catalog fsp-catalog--hub" id="catalog">
   <div class="fsp-wrap">
-    {self.breadcrumb([('Каталог проектов',None)])}
     <section class="fsp-hero">
       <div class="fsp-hero__text">
-        <p>Технология FSP PANEL</p>
         <h1>Каталог проектов</h1>
-        <p>Готовые модульные дома, бани и эксклюзивные архитектурные проекты. Собираем на производстве в Можайске и монтируем на вашем участке.</p>
-        <a class="zp-btn zp-btn--go" href="#fsp-collections">Смотреть проекты</a>
+        <p>Дома, бани и СПА-комплексы FSP PANEL. Производим в Можайске и монтируем на вашем участке.</p>
+        {self.section_links()}
       </div>
       {photo}
     </section>
-    <div class="fsp-navigation" id="fsp-collections">{self.nav(self.main)}</div>
   </div>
-  {self.collection('Готовые решения',ready,ids=True,all_link=self.groups['ready']['slug']) if ready else ''}
-  {self.collection('Эксклюзивная серия',exclusive,ids=True,exclusive=True,all_link=self.groups['exclusive']['slug']) if exclusive else ''}
+  <div id="fsp-collections">{''.join(sections)}</div>
 </div>'''
 
-    def listing(self, slug, title, description, projects, crumbs, *, exclusive=False):
-        section_title = 'Проекты эксклюзивной серии' if exclusive else 'Проекты каталога'
+    def back_link(self, label, destination):
+        return (f'<a class="fsp-back" href="{e(destination)}"><span class="fsp-chevron fsp-chevron--back" '
+                f'aria-hidden="true"></span>{e(label)}</a>')
+
+    def listing(self, group, projects):
+        exclusive = group['id']=='exclusive'
+        grid = ' fsp-grid--five' if not exclusive and len(projects)==5 else ''
         return f'''<div class="fsp-catalog">
   <div class="fsp-wrap">
-    {self.breadcrumb(crumbs)}
-    <div class="fsp-page-heading"><h1>{e(title)}</h1><p>{e(description)}</p></div>
-    <div class="fsp-navigation">{self.nav(slug,exclusive)}</div>
+    {self.back_link('Каталог проектов', self.main+'.html')}
+    <div class="fsp-page-heading"><h1>{e(group['name'])}</h1><p>{e(group['subtitle'])}</p></div>
+    <div class="fsp-grid{grid} fsp-listing-grid">{class_items(projects,lambda p:self.card(p,exclusive=exclusive,heading='h2'))}</div>
   </div>
-  {self.collection(section_title,projects,exclusive=exclusive)}
 </div>'''
 
     def gallery(self, project, kind, title):
@@ -331,16 +334,19 @@ class Catalog:
     <label>Ваше имя<input name="name" autocomplete="name" required></label>
     <label>Телефон<input name="phone" type="tel" autocomplete="tel" minlength="10" required></label>
     <label>Комментарий <span class="fsp-optional">(необязательно)</span><textarea rows="3" name="message"></textarea></label>
-    <button class="zp-btn zp-btn--go" type="submit">Подготовить письмо</button>
+    <button class="fsp-button fsp-button--primary" type="submit">Подготовить письмо</button>
     <p class="fsp-form-status" role="status">Откроется черновик письма с названием проекта.</p>
   </form>
 </section>'''
 
-    def project_body(self, project, crumbs):
+    def project_body(self, project):
         pid=project['id']
-        spec = [{'name':label,'value':project[key]} for key,label in [('area','Площадь'),('size','Габариты')]
-                if project.get(key)]
-        spec.extend(project.get('specs',[]))
+        main_specs = [{'name':label,'value':project[key]} for key,label in [('area','Площадь'),('size','Габариты')]
+                      if project.get(key)]
+        spec = project.get('specs',[])
+        group = self.groups[project['group']]
+        return_label = 'К готовым решениям' if group['id']=='ready' else 'К эксклюзивной серии'
+        return_url = self.main + '.html#' + group['slug']
         if project.get('category'):
             similar=self.in_category(project['category'])
         else:
@@ -367,15 +373,18 @@ class Catalog:
         visual=project_visual(project,'(min-width: 800px) 60vw, 100vw',priority=True)
         return f'''<div class="fsp-catalog fsp-project">
   <div class="fsp-wrap">
-    {self.breadcrumb(crumbs)}
+    {self.back_link(return_label, return_url)}
     <section class="fsp-project-hero">
-      <div class="fsp-project-hero__text">
-        <p class="fsp-card__type">{e(project['productType'])}</p>
-        <h1>{e(project['name'])}</h1>
-        <p class="fsp-project-price">{e(price(project))}</p>
-        <p>{e(project['summary'])}</p>
+      <div class="fsp-project-hero__copy">
+        <div class="fsp-project-hero__text">
+          <p class="fsp-card__type">{e(project['productType'])}</p>
+          <h1>{project_name(project['name'])}</h1>
+          <p class="fsp-project-price">{e(price(project))}</p>
+          <p>{e(project['summary'])}</p>
+          {definition_rows(main_specs) if main_specs else ''}
+        </div>
         <div class="fsp-actions">
-          <a class="zp-btn zp-btn--go" href="#zayavka" data-fsp-request="Консультация">Получить консультацию</a>
+          <a class="fsp-button fsp-button--primary" href="#zayavka" data-fsp-request="Консультация">Получить консультацию</a>
           <a class="fsp-text-link" href="#zayavka" data-fsp-request="Коммерческое предложение">Запросить коммерческое предложение</a>
         </div>
       </div>
@@ -448,7 +457,7 @@ class Catalog:
 <link rel="stylesheet" href="assets/css/fsp-catalog.css">
 {'<link rel="stylesheet" href="assets/css/fsp-house-30.css">' if configurator else ''}
 </head>
-<body class="zp" data-page="proizvodstvo">
+<body class="zp fsp-store" data-page="proizvodstvo">
 <a class="zp-skip" href="#main">К основному контенту</a>
 {self.header}
 <main id="main">
@@ -464,6 +473,28 @@ class Catalog:
         self.pages.add(slug)
         return self.update_prices(self.menu(page))
 
+    def category_alias(self, category, group):
+        destination = href(group['slug'])
+        self.aliases.add(category['slug'])
+        return f'''<!doctype html>
+{OUTPUT_MARK}
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(group['name'])} — МСК ЗАПАД</title>
+<link rel="canonical" href="{e(self.url(group['slug']))}">
+<meta http-equiv="refresh" content="0; url={destination}">
+<link rel="stylesheet" href="assets/css/zapad.css">
+<link rel="stylesheet" href="assets/css/fsp-catalog.css">
+</head>
+<body class="zp fsp-store"><main class="fsp-catalog"><div class="fsp-wrap fsp-page-heading">
+<h1>{e(group['name'])}</h1>
+<a class="fsp-button fsp-button--primary" href="{destination}">Открыть раздел</a>
+</div></main></body>
+</html>
+'''
+
     def render(self, home):
         hub_title='Каталог проектов FSP PANEL — готовые дома, бани и СПА | МСК ЗАПАД'
         hub_description='Каталог МСК «ЗАПАД»: готовые модульные дома и бани, эксклюзивные дома и СПА-комплексы FSP PANEL. Фотографии, планировки, комплектации и цены.'
@@ -473,34 +504,32 @@ class Catalog:
         seo = self.meta(self.main,hub_title,hub_description,hub_image,self.collection_schema(self.main,hub_title,self.projects,crumbs))
         home=SEO_REGION.sub(lambda _:'<!-- fsp-seo:start -->\n'+seo+'\n<!-- fsp-seo:end -->',home,count=1)
         home=home.replace('<meta name="robots" content="noindex, nofollow">\n','',1)
+        home=HEADER_TOP.sub(r'\1\n  ', home, count=1)
+        quotes = {p['id']:p['priceFrom'] for p in self.in_group('ready') if p.get('priceFrom') is not None}
+        home=re.sub(r'data-zp-calc(?: data-zp-calc-prices="[^"]*")?>',
+                    lambda _: f'data-zp-calc data-zp-calc-prices="{e(json_value(quotes))}">', home, count=1)
         home=CATALOG_REGION.sub(lambda _:'<!-- fsp-catalog:start -->\n'+self.hub()+'\n<!-- fsp-catalog:end -->',home,count=1)
         self.pages.add(self.main)
         result={self.main+'.html':self.update_prices(self.menu(home))}
-        for item,projects,group in [
-            *[(g,self.in_group(g['id']),g) for g in self.groups.values()],
-            *[(c,self.in_category(c['id']),self.groups[c['group']]) for c in self.categories.values()],
-        ]:
+        for group in self.groups.values():
+            projects=self.in_group(group['id'])
             if not projects:
                 continue
-            slug=item['slug']
-            crumbs=[('Каталог проектов',self.main)]
-            if item is not group:
-                crumbs.append((group['name'],group['slug']))
-            crumbs.append((item['name'],None))
+            slug=group['slug']
+            crumbs=[('Каталог проектов',self.main),(group['name'],None)]
             result[slug+'.html']=self.document(
-                slug,item['title'],item['description'],
-                self.listing(slug,item['name'],item['description'],projects,crumbs,exclusive=group['id']=='exclusive'),
-                cover(projects[0]),self.collection_schema(slug,item['title'],projects,crumbs),
+                slug,group['title'],group['description'],self.listing(group,projects),
+                cover(projects[0]),self.collection_schema(slug,group['title'],projects,crumbs),
             )
+        for category in self.categories.values():
+            group=self.groups[category['group']]
+            if category.get('legacyUrl') and group['slug'] in self.pages:
+                result[category['slug']+'.html']=self.category_alias(category,group)
         for p in self.projects:
             group=self.groups[p['group']]
-            crumbs=[('Каталог проектов',self.main),(group['name'],group['slug'])]
-            if p.get('category'):
-                c=self.categories[p['category']]
-                crumbs.append((c['name'],c['slug']))
-            crumbs.append((p['name'],None))
+            crumbs=[('Каталог проектов',self.main),(group['name'],group['slug']),(p['name'],None)]
             result[p['slug']+'.html']=self.document(
-                p['slug'],p['title'],p['seoDescription'],self.project_body(p,crumbs),
+                p['slug'],p['title'],p['seoDescription'],self.project_body(p),
                 cover(p),self.product_schema(p,crumbs),configurator=bool(p.get('configurator')),
             )
         return result
@@ -513,7 +542,7 @@ class Catalog:
         return '<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(root,encoding='unicode')+'\n'
 
     def robots(self):
-        allowed=''.join(f'Allow: /{slug}$\nAllow: /{slug}.html$\n' for slug in sorted(self.pages))
+        allowed=''.join(f'Allow: /{slug}$\nAllow: /{slug}.html$\n' for slug in sorted(self.pages | self.aliases))
         return f'User-agent: *\nDisallow: /\nAllow: /assets/\n{allowed}Sitemap: {self.site}/sitemap.xml\n'
 
 
