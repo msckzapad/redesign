@@ -647,13 +647,13 @@
       "productType": "Архитектурный дом",
       "order": 30,
       "menu": true,
-      "priceFrom": 2400000,
+      "priceFrom": 2290000,
       "area": "30 м²",
       "size": "5 × 6 м",
       "summary": "Компактный дом с открытой террасой или крытой верандой.",
-      "description": "Авторский дом для двух-трёх человек. Выберите открытую террасу 5 м² или крытую веранду 12,5 м², традиционную или модифицированную комплектацию.",
+      "description": "Модифицированный дом для двух-трёх человек. Standard комплектуется открытой террасой 5 м², а Lounge Zone — крытой верандой 12,5 м².",
       "title": "FSP HOUSE-30 — архитектурный модульный дом 30 м² | МСК ЗАПАД",
-      "seoDescription": "Дом FSP HOUSE-30 из панелей FSP PANEL. Выберите террасу или крытую веранду, сравните комплектации, цены и планировки. Можайск, Московская область.",
+      "seoDescription": "Модифицированный дом FSP HOUSE-30 из панелей FSP PANEL. Standard с открытой террасой и Lounge Zone с крытой верандой. Цены, фотографии и планировки.",
       "specs": [
         {
           "name": "Вместимость",
@@ -687,256 +687,136 @@
         }
       ],
       "equipment": [
-        "Традиционная: профилированный металл на фасаде, деревянный акцент у входа и имитация бруса внутри.",
-        "Модифицированная: фасад из лиственницы и металла, больше натурального дерева в отделке и архитектурная подсветка."
+        "Фасад из лиственницы и металла.",
+        "Отделка с натуральным деревом и архитектурная подсветка фасада."
       ],
       "options": [
         "Сваи, доставку и монтаж считаем по адресу."
       ],
-      "configurator": {
-        "images": {
-          "trad-std": [
-            [
-              "trad-std-main",
-              "assets/img/fsp30-trad-std-main.webp"
-            ],
-            [
-              "trad-std-front",
-              "assets/img/fsp30-trad-std-front.webp"
-            ],
-            [
-              "trad-std-long",
-              "assets/img/fsp30-trad-std-long.webp"
-            ],
-            [
-              "trad-std-side",
-              "assets/img/fsp30-trad-std-side.webp"
-            ],
-            [
-              "trad-std-living",
-              "assets/img/fsp30-mod-std-living.webp"
-            ],
-            [
-              "trad-std-bedroom",
-              "assets/img/fsp30-mod-std-bedroo.webp"
-            ],
-            [
-              "trad-std-bath",
-              "assets/img/fsp30-mod-std-bath.webp"
-            ],
-            [
-              "trad-std-plan",
-              "assets/img/fsp30-trad-std-plan.webp"
-            ]
-          ],
-          "trad-lounge": [
-            [
-              "trad-lounge-main",
-              "assets/img/fsp30-trad-lounge-ma.webp"
-            ],
-            [
-              "trad-lounge-plan",
-              "assets/img/fsp30-trad-lounge-pl.webp"
-            ]
-          ],
-          "mod-std": [
-            [
-              "mod-std-main",
-              "assets/img/fsp30-mod-std-main.webp"
-            ],
-            [
-              "mod-std-front",
-              "assets/img/fsp30-mod-std-front.webp"
-            ],
-            [
-              "mod-std-long",
-              "assets/img/fsp30-mod-std-long.webp"
-            ],
-            [
-              "mod-std-side",
-              "assets/img/fsp30-mod-std-side.webp"
-            ],
-            [
-              "mod-std-living",
-              "assets/img/fsp30-mod-std-living.webp"
-            ],
-            [
-              "mod-std-bedroom",
-              "assets/img/fsp30-mod-std-bedroo.webp"
-            ],
-            [
-              "mod-std-bath",
-              "assets/img/fsp30-mod-std-bath.webp"
-            ],
-            [
-              "mod-std-plan",
-              "assets/img/fsp30-mod-std-plan.webp"
-            ]
-          ],
-          "mod-lounge": [
-            [
-              "mod-lounge-main",
-              "assets/img/fsp30-mod-lounge-mai.webp"
-            ],
-            [
-              "mod-lounge-plan",
-              "assets/img/fsp30-mod-lounge-pla.webp"
-            ]
-          ]
-        },
-        "variants": [
-          {
-            "id": "trad-std",
-            "name": "Традиционная · Standard",
-            "price": 2400000
-          },
-          {
-            "id": "trad-lounge",
-            "name": "Традиционная · Lounge Zone",
-            "price": 2750000
-          },
-          {
-            "id": "mod-std",
-            "name": "Модифицированная · Standard",
-            "price": 3100000
-          },
-          {
-            "id": "mod-lounge",
-            "name": "Модифицированная · Lounge Zone",
-            "price": 3650000
-          }
-        ]
-      },
       "media": [
         {
-          "src": "assets/img/fsp30-trad-std-main.webp",
-          "width": 1536,
-          "height": 864,
+          "src": "assets/img/fsp30-mod-std-main.webp",
+          "width": 1672,
+          "height": 941,
           "kind": "ext",
-          "alt": "FSP HOUSE-30, общий вид, традиционная · стандарт",
+          "alt": "FSP HOUSE-30, общий вид, модифицированный Standard",
           "cover": true,
-          "small": "assets/img/catalog/fsp30-trad-std-main-800.webp",
-          "smallWidth": 800,
-          "thumbnail": "assets/img/catalog/fsp30-trad-std-main-480.webp"
-        },
-        {
-          "src": "assets/img/fsp30-trad-std-front.webp",
-          "width": 1536,
-          "height": 1024,
-          "kind": "ext",
-          "alt": "FSP HOUSE-30, главный фасад, традиционная · стандарт"
-        },
-        {
-          "src": "assets/img/fsp30-trad-std-long.webp",
-          "width": 1536,
-          "height": 864,
-          "kind": "ext",
-          "alt": "FSP HOUSE-30, боковой фасад, традиционная · стандарт"
-        },
-        {
-          "src": "assets/img/fsp30-trad-std-side.webp",
-          "width": 1536,
-          "height": 1024,
-          "kind": "ext",
-          "alt": "FSP HOUSE-30, торец, традиционная · стандарт"
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-main-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-main-960.webp",
+          "smallWidth": 960
         },
         {
           "src": "assets/img/fsp30-mod-std-living.webp",
           "width": 1536,
           "height": 1024,
           "kind": "int",
-          "alt": "FSP HOUSE-30, кухня-гостиная, традиционная · стандарт"
+          "alt": "FSP HOUSE-30, кухня-гостиная, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-living-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-living-960.webp",
+          "smallWidth": 960
         },
         {
           "src": "assets/img/fsp30-mod-std-bedroo.webp",
           "width": 1536,
           "height": 1024,
           "kind": "int",
-          "alt": "FSP HOUSE-30, спальня, традиционная · стандарт"
+          "alt": "FSP HOUSE-30, спальня, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-bedroo-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-bedroo-960.webp",
+          "smallWidth": 960
         },
         {
           "src": "assets/img/fsp30-mod-std-bath.webp",
           "width": 1536,
           "height": 1024,
           "kind": "int",
-          "alt": "FSP HOUSE-30, санузел, традиционная · стандарт"
-        },
-        {
-          "src": "assets/img/fsp30-trad-std-plan.webp",
-          "width": 1107,
-          "height": 1421,
-          "kind": "plan",
-          "alt": "FSP HOUSE-30, планировка, традиционная · стандарт"
-        },
-        {
-          "src": "assets/img/fsp30-trad-lounge-ma.webp",
-          "width": 1672,
-          "height": 941,
-          "kind": "ext",
-          "alt": "FSP HOUSE-30, общий вид, традиционная · крытая веранда"
-        },
-        {
-          "src": "assets/img/fsp30-trad-lounge-pl.webp",
-          "width": 1017,
-          "height": 1546,
-          "kind": "plan",
-          "alt": "FSP HOUSE-30, планировка, традиционная · крытая веранда"
-        },
-        {
-          "src": "assets/img/fsp30-mod-std-main.webp",
-          "width": 1672,
-          "height": 941,
-          "kind": "ext",
-          "alt": "FSP HOUSE-30, общий вид, модифицированная · стандарт"
+          "alt": "FSP HOUSE-30, санузел, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-bath-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-bath-960.webp",
+          "smallWidth": 960
         },
         {
           "src": "assets/img/fsp30-mod-std-front.webp",
           "width": 1536,
           "height": 1024,
           "kind": "ext",
-          "alt": "FSP HOUSE-30, главный фасад, модифицированная · стандарт"
+          "alt": "FSP HOUSE-30, главный фасад, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-front-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-front-960.webp",
+          "smallWidth": 960
         },
         {
           "src": "assets/img/fsp30-mod-std-long.webp",
           "width": 1672,
           "height": 941,
           "kind": "ext",
-          "alt": "FSP HOUSE-30, боковой фасад, модифицированная · стандарт"
+          "alt": "FSP HOUSE-30, боковой фасад, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-long-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-long-960.webp",
+          "smallWidth": 960
         },
         {
           "src": "assets/img/fsp30-mod-std-side.webp",
           "width": 1536,
           "height": 1024,
           "kind": "ext",
-          "alt": "FSP HOUSE-30, торец, модифицированная · стандарт"
+          "alt": "FSP HOUSE-30, торец, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-side-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-side-960.webp",
+          "smallWidth": 960
         },
         {
           "src": "assets/img/fsp30-mod-std-plan.webp",
           "width": 1107,
           "height": 1421,
           "kind": "plan",
-          "alt": "FSP HOUSE-30, планировка, модифицированная · стандарт"
+          "alt": "FSP HOUSE-30, планировка, модифицированный Standard",
+          "caption": "Standard"
         },
         {
           "src": "assets/img/fsp30-mod-lounge-mai.webp",
           "width": 1658,
           "height": 941,
           "kind": "ext",
-          "alt": "FSP HOUSE-30, общий вид, модифицированная · крытая веранда"
+          "alt": "FSP HOUSE-30 Lounge Zone, фасад с крытой верандой",
+          "variant": "lounge",
+          "thumbnail": "assets/img/catalog/fsp30-mod-lounge-mai-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-lounge-mai-960.webp",
+          "smallWidth": 960
         },
         {
           "src": "assets/img/fsp30-mod-lounge-pla.webp",
           "width": 1032,
           "height": 1523,
           "kind": "plan",
-          "alt": "FSP HOUSE-30, планировка, модифицированная · крытая веранда"
+          "alt": "FSP HOUSE-30, планировка, модифицированный Lounge Zone",
+          "variant": "lounge",
+          "caption": "Lounge Zone"
         }
-      ]
+      ],
+      "variants": {
+        "standard": {
+          "label": "Standard",
+          "note": "Открытая терраса · 5 м²"
+        },
+        "lounge": {
+          "label": "Lounge Zone",
+          "note": "Крытая веранда · 12,5 м²",
+          "priceFrom": 2690000
+        }
+      }
     },
     {
       "id": "fsp-house-50-loft",
       "slug": "fsp-house-50-loft",
-      "featured": true,
       "name": "FSP HOUSE-50 | LOFT",
       "group": "exclusive",
       "category": "house",
@@ -994,143 +874,171 @@
       "media": [
         {
           "src": "assets/img/catalog/fsp-house-50-loft-entry-side.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-entry-side-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-entry-side-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Вид на главный вход и боковой фасад",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-entry-side-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-entry.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-entry-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-entry-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Главный вход и односкатная кровля",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-entry-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-back.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-back-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-back-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Фасад с остеклением спален",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-back-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-terrace.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-terrace-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-terrace-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Фасад со стороны террасы и панорамного остекления",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-terrace-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-side.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-side-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-side-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Торцевой фасад из клинкера и дерева",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-side-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-bedroom.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-bedroom-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-bedroom-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "int",
           "alt": "Дополнительная спальня",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-bedroom-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-day.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-day-800.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-day-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Дневной вид дома с террасой",
           "avif": "assets/img/catalog/fsp-house-50-loft-day.avif",
           "cover": true,
-          "smallWidth": 800,
-          "thumbnail": "assets/img/catalog/fsp-house-50-loft-day-480.webp"
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-day-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-night.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-night-800.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-night-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "ext",
           "alt": "Дом с архитектурной подсветкой вечером",
-          "smallWidth": 800,
+          "smallWidth": 960,
           "mode": "night",
-          "thumbnail": "assets/img/catalog/fsp-house-50-loft-night-480.webp"
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-night-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-living.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-living-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-living-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "int",
           "alt": "Диванная зона кухни-гостиной",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-living-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-dining.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-dining-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-dining-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "int",
           "alt": "Обеденный стол рядом с кухней",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-dining-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-dining-window.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-dining-window-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-dining-window-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "int",
           "alt": "Обеденная зона у панорамного окна",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-dining-window-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-kitchen.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-kitchen-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-kitchen-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "int",
           "alt": "Кухонный гарнитур и гостиная",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-kitchen-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-master.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-master-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-master-960.webp",
           "width": 1600,
           "height": 938,
           "kind": "int",
           "alt": "Мастер-спальня с видом на террасу",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-master-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-master-entry.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-master-entry-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-master-entry-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "int",
           "alt": "Вход в мастер-спальню со стороны санузла",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-master-entry-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-bathroom.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-bathroom-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-bathroom-960.webp",
           "width": 1439,
           "height": 954,
           "kind": "int",
           "alt": "Общий санузел",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-bathroom-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-plan.webp",
@@ -1143,21 +1051,25 @@
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-hall.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-hall-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-hall-960.webp",
           "width": 1498,
           "height": 941,
           "kind": "int",
           "alt": "Прихожая",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-hall-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-house-50-loft-master-bath.webp",
-          "small": "assets/img/catalog/fsp-house-50-loft-master-bath-680.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-master-bath-960.webp",
           "width": 1600,
           "height": 900,
           "kind": "int",
           "alt": "Санузел мастер-спальни",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-master-bath-600.webp",
+          "thumbnailWidth": 600
         }
       ]
     },
@@ -1208,53 +1120,61 @@
       "media": [
         {
           "src": "assets/img/catalog/fsp-spa-30-interior.webp",
-          "small": "assets/img/catalog/fsp-spa-30-interior-680.webp",
+          "small": "assets/img/catalog/fsp-spa-30-interior-960.webp",
           "width": 1419,
           "height": 1045,
           "kind": "int",
           "alt": "Зона отдыха с деревянной отделкой и шкафами",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-interior-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-spa-30-sauna.webp",
-          "small": "assets/img/catalog/fsp-spa-30-sauna-680.webp",
+          "small": "assets/img/catalog/fsp-spa-30-sauna-960.webp",
           "width": 1110,
           "height": 1293,
           "kind": "int",
           "alt": "Парная с деревянными полками",
-          "smallWidth": 584
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-sauna-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-spa-30-lounge.webp",
-          "small": "assets/img/catalog/fsp-spa-30-lounge-680.webp",
+          "small": "assets/img/catalog/fsp-spa-30-lounge-960.webp",
           "width": 1448,
           "height": 1086,
           "kind": "int",
           "alt": "Комната отдыха с диваном и панорамным остеклением",
-          "smallWidth": 680
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-lounge-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-spa-30-day.webp",
-          "small": "assets/img/catalog/fsp-spa-30-day-800.webp",
+          "small": "assets/img/catalog/fsp-spa-30-day-960.webp",
           "width": 1536,
           "height": 1024,
           "kind": "ext",
           "alt": "СПА-павильон с двумя купелями на веранде днём",
           "avif": "assets/img/catalog/fsp-spa-30-day.avif",
           "cover": true,
-          "smallWidth": 800,
-          "thumbnail": "assets/img/catalog/fsp-spa-30-day-480.webp"
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-day-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-spa-30-night.webp",
-          "small": "assets/img/catalog/fsp-spa-30-night-800.webp",
+          "small": "assets/img/catalog/fsp-spa-30-night-960.webp",
           "width": 1536,
           "height": 1024,
           "kind": "ext",
           "alt": "СПА-павильон с архитектурной подсветкой вечером",
-          "smallWidth": 800,
+          "smallWidth": 960,
           "mode": "night",
-          "thumbnail": "assets/img/catalog/fsp-spa-30-night-480.webp"
+          "thumbnail": "assets/img/catalog/fsp-spa-30-night-600.webp",
+          "thumbnailWidth": 600
         },
         {
           "src": "assets/img/catalog/fsp-spa-30-plan.webp",
@@ -1267,5 +1187,26 @@
         }
       ]
     }
-  ]
+  ],
+  "artwork": {
+    "hero": {
+      "alt": "Модульный дом в лесу с архитектурной подсветкой",
+      "src": "assets/img/catalog/forest-house.webp",
+      "width": 1672,
+      "height": 941,
+      "small": "assets/img/catalog/forest-house-1024.webp",
+      "smallWidth": 1024,
+      "thumbnail": "assets/img/catalog/forest-house-640.webp",
+      "thumbnailWidth": 640,
+      "avif": "assets/img/catalog/forest-house.avif"
+    },
+    "enquiry": {
+      "alt": "Детали строительства модульного дома: лиственница, остекление и чертежи",
+      "src": "assets/img/catalog/construction-detail.webp",
+      "width": 808,
+      "height": 1010,
+      "thumbnail": "assets/img/catalog/construction-detail-480.webp",
+      "thumbnailWidth": 480
+    }
+  }
 }

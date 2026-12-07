@@ -19,6 +19,9 @@ PRICE_LABEL = re.compile(
 HOME_SPOTS = re.compile(r'<!-- fsp-home-spots:start -->.*?<!-- fsp-home-spots:end -->', re.S)
 HOME_CARDS = re.compile(r'<!-- fsp-home-cards:start -->.*?<!-- fsp-home-cards:end -->', re.S)
 HEADER_TOP = re.compile(r'(<header\b[^>]*>).*?(?=<div class="zp-hdr__bar">)', re.S)
+ENQUIRY_REGION = re.compile(r'<!-- fsp-enquiry:start -->.*?<!-- fsp-enquiry:end -->', re.S)
+SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>'
+MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.2A8.8 8.8 0 0110.8 3.1a9 9 0 1010.1 10.1Z"/></svg>'
 
 
 def e(value):
@@ -46,14 +49,16 @@ def cover(project):
     return next((image for image in project['media'] if image.get('cover')), project['media'][0])
 
 
-def image_markup(image, sizes, *, priority=False):
+def image_markup(image, sizes, *, priority=False, decorative=False):
     source = image['src']
-    candidates = [(image.get('thumbnail'), 480), (image.get('small'), image.get('smallWidth', 680)),
+    candidates = [(image.get('thumbnail'), image.get('thumbnailWidth', 480)),
+                  (image.get('small'), image.get('smallWidth', 680)),
                   (source, image['width'])]
     sources = ', '.join(f'{e(url)} {width}w' for url,width in candidates if url)
     srcset = f' srcset="{sources}" sizes="{e(sizes)}"' if image.get('thumbnail') or image.get('small') else ''
     load = ' fetchpriority="high"' if priority else ' loading="lazy" decoding="async"'
-    img = (f'<img src="{e(source)}" alt="{e(image["alt"])}" width="{image["width"]}" '
+    alt = '' if decorative else e(image['alt'])
+    img = (f'<img src="{e(source)}" alt="{alt}" width="{image["width"]}" '
            f'height="{image["height"]}"{srcset}{load}>')
     if priority and image.get('avif'):
         # Cards and galleries use responsive WebP candidates instead of a full-size cover.
@@ -62,19 +67,32 @@ def image_markup(image, sizes, *, priority=False):
 
 
 def project_visual(project, sizes, *, priority=False):
-    day = image_markup(cover(project), sizes, priority=priority)
-    night = next((img for img in project['media'] if img.get('mode')=='night'), None)
-    day = f'<div class="fsp-mode__layer">{day}</div>'
-    if not night:
-        return day
-    return f'''<div class="fsp-mode" data-fsp-mode="day">
-      {day}
-      <div class="fsp-mode__layer fsp-mode__night" aria-hidden="true"></div>
-      <template data-fsp-night>{image_markup(night,sizes)}</template>
-      <div class="fsp-mode__switch" role="group" aria-label="Освещение проекта {e(project['name'])}" hidden>
-        <button type="button" data-fsp-view="day" aria-pressed="true"><span aria-hidden="true">☀</span> День</button>
-        <button type="button" data-fsp-view="night" aria-pressed="false"><span aria-hidden="true">☽</span> Ночь</button>
-      </div>
+    primary = f'<div class="fsp-mode__layer">{image_markup(cover(project), sizes, priority=priority)}</div>'
+    variants = project.get('variants')
+    if variants:
+        alternate = next(img for img in project['media'] if img.get('variant')=='lounge' and img['kind']=='ext')
+        label = 'Вариант дома'
+        views = [('standard', 'Standard', 'Standard'), ('lounge', 'Lounge Zone', 'Lounge')]
+    else:
+        alternate = next((img for img in project['media'] if img.get('mode')=='night'), None)
+        if not alternate:
+            return primary
+        label = 'Освещение проекта'
+        views = [('day', 'День', SUN), ('night', 'Ночь', MOON)]
+    buttons = []
+    for i, (key, name, content) in enumerate(views):
+        state = str(i==0).lower()
+        variant = variants[key] if variants else None
+        metadata = (f' data-fsp-variant-price="{e(pretty_price(variant.get("priceFrom", project["priceFrom"])))}"'
+                    f' data-fsp-variant-note="{e(variant["note"])}"') if variant else ''
+        buttons.append(f'<button type="button" data-fsp-view="{key}" aria-label="{e(name)}" title="{e(name)}" '
+                       f'aria-pressed="{state}"{metadata}><span aria-hidden="true">{content}</span></button>')
+    kind = 'variants' if variants else 'lighting'
+    return f'''<div class="fsp-mode" data-fsp-switch="{kind}" data-fsp-mode="{views[0][0]}">
+      {primary}
+      <div class="fsp-mode__layer fsp-mode__alternate" aria-hidden="true"></div>
+      <template data-fsp-alternate>{image_markup(alternate,sizes)}</template>
+      <div class="fsp-mode__switch" role="group" aria-label="{label} {e(project['name'])}" hidden>{''.join(buttons)}</div>
       <p class="fsp-sr" role="status" data-fsp-mode-status></p>
     </div>'''
 
@@ -120,9 +138,6 @@ class Catalog:
         category = self.categories.get(project.get('category'), {})
         return not project.get('hidden') and not category.get('hidden')
 
-    def featured(self):
-        return next((p for p in self.projects if p.get('featured')), next(iter(self.projects), None))
-
     @staticmethod
     def slice_shared(page, tag):
         return re.search(r'<'+tag+r'\b.*?</'+tag+r'>', page, re.S)[0]
@@ -134,6 +149,8 @@ class Catalog:
             raise ValueError('Адреса каталога должны быть уникальными и состоять из латиницы, цифр и дефисов.')
         if len(self.by_id)!=len(self.data['projects']):
             raise ValueError('Идентификаторы проектов должны быть уникальными.')
+        for image in self.data['artwork'].values():
+            self.validate_image(image)
         for project in self.by_id.values():
             group = project['group']
             category = project.get('category')
@@ -146,17 +163,21 @@ class Catalog:
             if not project.get('media'):
                 raise ValueError(f'Добавьте обложку для {project["id"]} или временно скройте его.')
             for img in project['media']:
-                for key in ('src','small','thumbnail','avif'):
-                    src = img.get(key)
-                    if src and (not src.startswith('assets/') or not (ROOT/src).is_file()):
-                        raise ValueError(f'Не найдено изображение {src}')
-                if not img.get('alt') or min(img['width'],img['height'])<=0:
-                    raise ValueError(f'Проверьте описание и размеры изображения {img["src"]}')
-            if project.get('configurator'):
-                for gallery in project['configurator']['images'].values():
-                    for _, src in gallery:
-                        if not src.startswith('assets/') or not (ROOT/src).is_file():
-                            raise ValueError(f'Не найден конфигурационный файл {src}')
+                self.validate_image(img)
+            if project.get('variants'):
+                if project['variants'].keys() != {'standard', 'lounge'} or not any(
+                    img.get('variant')=='lounge' and img['kind']=='ext' for img in project['media']
+                ):
+                    raise ValueError(f'Проверьте варианты {project["id"]}')
+
+    @staticmethod
+    def validate_image(img):
+        for key in ('src','small','thumbnail','avif'):
+            src = img.get(key)
+            if src and (not src.startswith('assets/') or not (ROOT/src).is_file()):
+                raise ValueError(f'Не найдено изображение {src}')
+        if not img.get('alt') or min(img['width'],img['height'])<=0:
+            raise ValueError(f'Проверьте описание и размеры изображения {img["src"]}')
 
     def url(self, slug):
         return self.site + '/' + slug
@@ -232,7 +253,7 @@ class Catalog:
   <div class="fsp-card__body">
     <{heading}><a class="fsp-card__link" href="{destination}">{project_name(project['name'])}</a></{heading}>
     <p class="fsp-card__specs">{details}</p>
-    <div class="fsp-card__bottom"><strong>{e(price(project))}</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
+    <div class="fsp-card__bottom"><strong data-fsp-current-price>{e(price(project))}</strong><span class="fsp-card__icon" aria-hidden="true"><span class="fsp-chevron"></span></span></div>
   </div>
 </article>'''
 
@@ -248,13 +269,7 @@ class Catalog:
 </section>'''
 
     def hub(self):
-        feature = self.featured()
-        photo = ''
-        if feature:
-            photo = f'''<figure class="fsp-hero__feature">
-              {image_markup(cover(feature),'(min-width: 850px) 56vw, 94vw',priority=True)}
-              <figcaption>{e(feature['name'])}</figcaption>
-            </figure>'''
+        photo = image_markup(self.data['artwork']['hero'], '100vw', priority=True, decorative=True)
         sections = []
         for group in self.groups.values():
             projects = self.in_group(group['id'])
@@ -262,16 +277,16 @@ class Catalog:
                 sections.append(self.collection(group['name'], projects, exclusive=group['id']=='exclusive',
                                                 section_id=group['slug'], subtitle=group['subtitle']))
         return f'''<div class="fsp-catalog fsp-catalog--hub" id="catalog">
-  <div class="fsp-wrap">
-    <section class="fsp-hero">
+  <section class="fsp-hero">
+    <div class="fsp-hero__art" aria-hidden="true">{photo}</div>
+    <div class="fsp-wrap fsp-hero__content">
       <div class="fsp-hero__text">
         <h1>Каталог проектов</h1>
         <p>Дома, бани и СПА-комплексы FSP PANEL. Производим в Можайске и монтируем на вашем участке.</p>
         {self.section_links()}
       </div>
-      {photo}
-    </section>
-  </div>
+    </div>
+  </section>
   <div id="fsp-collections">{''.join(sections)}</div>
 </div>'''
 
@@ -295,48 +310,49 @@ class Catalog:
         if not images:
             return ''
         def tile(img):
-            visual = image_markup(img,'(min-width: 900px) 34vw, (min-width: 540px) 50vw, 100vw')
+            sizes = '(min-width: 760px) 270px, 45vw' if kind=='plan' else (
+                '(min-width: 1200px) 275px, (min-width: 960px) 22vw, (min-width: 650px) 29vw, 46vw'
+            )
+            visual = image_markup(img,sizes)
+            label = f'<span class="fsp-gallery__caption">{e(img["caption"])}</span>' if img.get('caption') else ''
             return (f'<a class="fsp-gallery__tile" href="{e(img["src"])}" data-fsp-shot>'
-                    f'{visual}<span class="fsp-sr">Открыть в полном размере</span></a>')
+                    f'<span class="fsp-gallery__visual">{visual}<span class="fsp-gallery__zoom" aria-hidden="true">+</span></span>'
+                    f'{label}<span class="fsp-sr">Открыть в полном размере</span></a>')
         return f'''<section class="fsp-project-section">
   <h2>{e(title)}</h2>
   <div class="fsp-gallery fsp-gallery--{kind}" data-fsp-gallery>{class_items(images,tile)}</div>
 </section>'''
 
-    def configurator(self, project):
-        config = project.get('configurator')
-        if not config:
-            return ''
-        template = (ROOT/'catalog/house30-config.html').read_text(encoding='utf-8')
-        prices = {item['id']:item['price'] for item in config['variants']}
-        changes = {'%%IMAGES%%': e(json_value(config['images'])),
-                   '%%PRICES%%': e(json_value(prices)),
-                   '%%COVER%%': e(config['images']['trad-std'][0][1]),
-                   '%%BASE%%': e(pretty_price(project['priceFrom']))}
-        changes.update({f'%%PRICE_{key}%%':e(pretty_price(value)) for key,value in prices.items()})
-        for token,value in changes.items():
-            template=template.replace(token,value)
-        if '%%' in template:
-            raise ValueError('В конфигураторе остались незаполненные поля.')
-        return '<section class="fsp-project-section" id="konfigurator"><h2>Выберите комплектацию и веранду</h2>'+template+'</section>'
-
-    def enquiry(self, project):
-        name=e(project['name'])
+    def enquiry(self, project=None):
+        name = e(project['name']) if project else 'Каталог FSP PANEL'
+        title = 'Обсудить проект' if project else 'Подберём дом или баню'
+        variant = project.get('variants') if project else None
+        variant_input = '<input type="hidden" name="variant" value="Standard">' if variant else ''
+        selection = '<span data-fsp-enquiry-selection> · Standard</span>' if variant else ''
+        intro = f'{name}{selection}' if project else 'Расскажите, что планируете построить.'
+        photo = image_markup(self.data['artwork']['enquiry'], '(min-width: 1050px) 335px, 90vw', decorative=True)
         return f'''<section class="fsp-enquiry" id="zayavka">
-  <div>
-    <h2>Обсудить проект</h2>
-    <p>{name}</p>
-    <a class="fsp-text-link" href="tel:{e(self.data['phone'])}">{e(self.data['phoneLabel'])}</a>
+  <div class="fsp-enquiry__photo" aria-hidden="true">{photo}</div>
+  <div class="fsp-enquiry__body">
+    <div class="fsp-enquiry__heading"><h2>{title}</h2><p>{intro}</p></div>
+    <form action="mailto:{e(self.data['email'])}" method="post" enctype="text/plain" data-fsp-enquiry>
+      <input type="hidden" name="project" value="{name}">{variant_input}
+      <div class="fsp-enquiry__fields">
+        <label>Имя<input name="name" autocomplete="name" required></label>
+        <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="10" required></label>
+      </div>
+      <label>Что вам нужно<select name="request"><option value="Консультация">Консультация</option><option value="Коммерческое предложение">Коммерческое предложение</option></select></label>
+      <details class="fsp-enquiry__comment">
+        <summary>Добавить комментарий</summary>
+        <textarea rows="2" name="message" aria-label="Комментарий"></textarea>
+      </details>
+      <div class="fsp-enquiry__actions">
+        <button class="fsp-button fsp-button--primary" type="submit">Подготовить письмо <span class="fsp-arrow" aria-hidden="true"></span></button>
+        <a class="fsp-text-link" href="tel:{e(self.data['phone'])}">{e(self.data['phoneLabel'])}</a>
+      </div>
+      <p class="fsp-form-status" role="status">Откроется черновик в вашей почте.</p>
+    </form>
   </div>
-  <form action="mailto:{e(self.data['email'])}" method="post" enctype="text/plain" data-fsp-enquiry>
-    <input type="hidden" name="project" value="{name}">
-    <label>Тема обращения<select name="request"><option value="Консультация">Консультация</option><option value="Коммерческое предложение">Коммерческое предложение</option></select></label>
-    <label>Ваше имя<input name="name" autocomplete="name" required></label>
-    <label>Телефон<input name="phone" type="tel" autocomplete="tel" minlength="10" required></label>
-    <label>Комментарий <span class="fsp-optional">(необязательно)</span><textarea rows="3" name="message"></textarea></label>
-    <button class="fsp-button fsp-button--primary" type="submit">Подготовить письмо</button>
-    <p class="fsp-form-status" role="status">Откроется черновик письма с названием проекта.</p>
-  </form>
 </section>'''
 
     def project_body(self, project):
@@ -357,49 +373,56 @@ class Catalog:
         rooms=project.get('rooms')
         room_html=''
         if rooms:
-            room_html='<section class="fsp-project-section"><h2>Помещения</h2>'
+            room_html='<section class="fsp-detail-panel"><h2>Помещения</h2>'
             if all(room.get('value') for room in rooms):
                 room_html+=definition_rows(rooms)
             else:
                 room_html+=article_list(room['name'] for room in rooms)
             room_html+='</section>'
-        details=''
+        details=room_html
         for field,title in [('materials','Материалы'),('equipment','Комплектация'),
                             ('options','Дополнительные опции'),('features','Особенности проекта')]:
             values=project.get(field)
             if values:
-                details+=f'<section class="fsp-project-section"><h2>{title}</h2>{article_list(values)}</section>'
+                details+=f'<section class="fsp-detail-panel"><h2>{title}</h2>{article_list(values)}</section>'
         galleries=''.join(self.gallery(project,k,t) for k,t in [('ext','Экстерьер'),('int','Интерьер'),('plan','Планировка')])
         visual=project_visual(project,'(min-width: 800px) 60vw, 100vw',priority=True)
+        options = project.get('variants')
+        variant_anchor = ' id="konfigurator"' if options else ''
+        facet = f'<p class="fsp-project-variant" data-fsp-current-note>{e(options["standard"]["note"])}</p>' if options else ''
         return f'''<div class="fsp-catalog fsp-project">
   <div class="fsp-wrap">
     {self.back_link(return_label, return_url)}
-    <section class="fsp-project-hero">
+    <section class="fsp-project-hero"{variant_anchor}>
       <div class="fsp-project-hero__copy">
         <div class="fsp-project-hero__text">
           <p class="fsp-card__type">{e(project['productType'])}</p>
           <h1>{project_name(project['name'])}</h1>
-          <p class="fsp-project-price">{e(price(project))}</p>
+          <p class="fsp-project-price" data-fsp-current-price>{e(price(project))}</p>
+{facet}
           <p>{e(project['summary'])}</p>
           {definition_rows(main_specs) if main_specs else ''}
         </div>
         <div class="fsp-actions">
-          <a class="fsp-button fsp-button--primary" href="#zayavka" data-fsp-request="Консультация">Получить консультацию</a>
+          <a class="fsp-button fsp-button--primary" href="#zayavka" data-fsp-request="Консультация">Получить консультацию <span class="fsp-arrow" aria-hidden="true"></span></a>
           <a class="fsp-text-link" href="#zayavka" data-fsp-request="Коммерческое предложение">Запросить коммерческое предложение</a>
         </div>
       </div>
       <div class="fsp-project-hero__visual">{visual}</div>
     </section>
-    <section class="fsp-project-section"><h2>О проекте</h2><p>{e(project['description'])}</p>{definition_rows(spec) if spec else ''}</section>
-{self.configurator(project)}
-    {galleries}
-    {room_html}
-    {f'<div class="fsp-project-details">{details}</div>' if details else ''}
-    <section class="fsp-technology">
-      <div><h2>Технология FSP PANEL</h2><p>Каркасные панели изготавливаются на производстве МСК «ЗАПАД» в Можайске.</p></div>
-      <a class="fsp-text-link" href="fsp-panel.html">О технологии <span class="fsp-arrow" aria-hidden="true"></span></a>
-    </section>
-    {self.enquiry(project)}
+    <div class="fsp-project__content">
+      <section class="fsp-project-section fsp-story">
+        <div><h2>О проекте</h2><p>{e(project['description'])}</p></div>
+        {definition_rows(spec) if spec else ''}
+      </section>
+      {galleries}
+      {f'<div class="fsp-project-details">{details}</div>' if details else ''}
+      <section class="fsp-technology">
+        <div><h2>Технология FSP PANEL</h2><p>Каркасные панели изготавливаются на производстве МСК «ЗАПАД» в Можайске.</p></div>
+        <a class="fsp-text-link" href="fsp-panel.html">О технологии <span class="fsp-arrow" aria-hidden="true"></span></a>
+      </section>
+      {self.enquiry(project)}
+    </div>
   </div>
   {self.collection('Другие проекты',similar[:4],exclusive=project['group']=='exclusive') if similar else ''}
 </div>'''
@@ -423,6 +446,8 @@ class Catalog:
               'category':project['productType'],'image':[self.site+'/'+cover(project)['src']]}
         if project.get('priceFrom') is not None:
             item['offers']={'@type':'AggregateOffer','lowPrice':project['priceFrom'],'priceCurrency':'RUB'}
+            if variants := project.get('variants'):
+                item['offers'].update(highPrice=variants['lounge']['priceFrom'], offerCount=len(variants))
         return {'@context':'https://schema.org','@graph':[item,self.schema_crumb(project['slug'],crumbs)]}
 
     def meta(self,slug,title,description,hero,schema):
@@ -443,7 +468,7 @@ class Catalog:
 <meta property="og:url" content="{e(canonical)}">
 {image_meta}<script type="application/ld+json">{json_value(schema)}</script>'''
 
-    def document(self, slug, title, description, body, hero, schema, *, configurator=False):
+    def document(self, slug, title, description, body, hero, schema):
         page = f'''<!doctype html>
 {OUTPUT_MARK}
 <html lang="ru">
@@ -455,7 +480,6 @@ class Catalog:
 <link rel="icon" href="assets/img/logo-mark-light.png">
 <link rel="stylesheet" href="assets/css/zapad.css">
 <link rel="stylesheet" href="assets/css/fsp-catalog.css">
-{'<link rel="stylesheet" href="assets/css/fsp-house-30.css">' if configurator else ''}
 </head>
 <body class="zp fsp-store" data-page="proizvodstvo">
 <a class="zp-skip" href="#main">К основному контенту</a>
@@ -466,7 +490,6 @@ class Catalog:
 {self.footer}
 <script src="assets/js/zapad.js" defer></script>
 <script src="assets/js/fsp-catalog.js" defer></script>
-{'<script src="assets/js/fsp-house-30.js" defer></script>' if configurator else ''}
 </body>
 </html>
 '''
@@ -498,8 +521,7 @@ class Catalog:
     def render(self, home):
         hub_title='Каталог проектов FSP PANEL — готовые дома, бани и СПА | МСК ЗАПАД'
         hub_description='Каталог МСК «ЗАПАД»: готовые модульные дома и бани, эксклюзивные дома и СПА-комплексы FSP PANEL. Фотографии, планировки, комплектации и цены.'
-        featured=self.featured()
-        hub_image=cover(featured) if featured else None
+        hub_image=self.data['artwork']['hero']
         crumbs=[('Каталог проектов',None)]
         seo = self.meta(self.main,hub_title,hub_description,hub_image,self.collection_schema(self.main,hub_title,self.projects,crumbs))
         home=SEO_REGION.sub(lambda _:'<!-- fsp-seo:start -->\n'+seo+'\n<!-- fsp-seo:end -->',home,count=1)
@@ -509,6 +531,9 @@ class Catalog:
         home=re.sub(r'data-zp-calc(?: data-zp-calc-prices="[^"]*")?>',
                     lambda _: f'data-zp-calc data-zp-calc-prices="{e(json_value(quotes))}">', home, count=1)
         home=CATALOG_REGION.sub(lambda _:'<!-- fsp-catalog:start -->\n'+self.hub()+'\n<!-- fsp-catalog:end -->',home,count=1)
+        home=ENQUIRY_REGION.sub(lambda _:'<!-- fsp-enquiry:start -->\n'
+                              '<div class="fsp-catalog fsp-catalog--enquiry"><div class="fsp-wrap">\n'
+                              + self.enquiry() + '\n</div></div>\n<!-- fsp-enquiry:end -->', home, count=1)
         self.pages.add(self.main)
         result={self.main+'.html':self.update_prices(self.menu(home))}
         for group in self.groups.values():
@@ -530,7 +555,7 @@ class Catalog:
             crumbs=[('Каталог проектов',self.main),(group['name'],group['slug']),(p['name'],None)]
             result[p['slug']+'.html']=self.document(
                 p['slug'],p['title'],p['seoDescription'],self.project_body(p),
-                cover(p),self.product_schema(p,crumbs),configurator=bool(p.get('configurator')),
+                cover(p),self.product_schema(p,crumbs),
             )
         return result
 
