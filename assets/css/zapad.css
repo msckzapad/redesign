@@ -2001,3 +2001,23 @@ html{overflow-x:clip}
 @media (max-width:700px){.zp-howto--desk{display:none!important}}
 
 @media (max-width:520px){.zp-b3d__lbl{padding:4px 7px;font-size:.64rem;letter-spacing:.04em}.zp-b3d[data-view="cut"] .zp-b3d__scene{top:60%}}
+
+/* Партнёры и авторская серия из актуальной версии сайта. */
+.zp-partners{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:34px;padding-bottom:28px;border-bottom:1px solid var(--zp-on-line)}
+.zp-partners h2{margin:0;font-size:1rem;font-weight:600;color:var(--zp-on-muted)}
+.zp-partners img{height:46px;width:auto}
+.zp-mod--new b em{display:inline-block;margin-left:4px;padding:2px 5px;border-radius:5px;background:var(--zp-amber);color:#111214;font:700 .62rem/1 var(--zp-body);letter-spacing:.08em;vertical-align:2px}
+@media (min-width:1024px){.zp-mega__mods{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.zp-partners--grid{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px 32px}
+.zp-partners__list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.zp-partner{display:grid;place-items:center;height:64px;padding:8px 12px;border-radius:10px;background:#EEECE7;text-decoration:none;transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .35s}
+.zp-partner:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(242,166,43,.7)}
+.zp-partners--grid .zp-partner img{max-width:100%;max-height:44px;height:auto;width:auto;object-fit:contain}
+.zp-partner--txt{align-content:center;gap:3px;color:#17181A!important;text-align:center}
+.zp-partner--txt b{font:700 1.05rem/1 var(--zp-body);letter-spacing:.02em}
+.zp-partner--txt small{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(23,24,26,.6)}
+@media (max-width:1100px){.zp-partners--grid{grid-template-columns:1fr}.zp-partners__list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.zp-partners__list{grid-template-columns:repeat(2,minmax(0,1fr))}.zp-partner{height:58px}}
+
+/* Hide outdated labels when their catalog project is unpublished. */
+[data-fsp-price][hidden] { display: none !important; }

@@ -1,0 +1,1212 @@
+{
+  "siteUrl": "https://stroidom-mozhaisk.ru",
+  "catalogSlug": "gotovye-doma-i-bani",
+  "email": "msckzapad@yandex.ru",
+  "phone": "+79917005511",
+  "phoneLabel": "+7 991 700-55-11",
+  "groups": [
+    {
+      "id": "ready",
+      "slug": "gotovye-resheniya-fsp",
+      "name": "Готовые решения",
+      "subtitle": "Модульные дома и бани под ключ.",
+      "title": "Готовые модульные дома и бани FSP PANEL в Московской области",
+      "description": "Готовые дома и бани под ключ по технологии FSP PANEL. Пять проектов с планировками, комплектациями и ценами. Производство в Можайске."
+    },
+    {
+      "id": "exclusive",
+      "slug": "eksklyuzivnaya-seriya-fsp",
+      "name": "Эксклюзивная серия",
+      "subtitle": "Авторские дома и частные СПА-комплексы.",
+      "title": "Эксклюзивная серия FSP PANEL — авторские дома и СПА-комплексы",
+      "description": "Эксклюзивная серия МСК ЗАПАД. Архитектурные дома и частные СПА-комплексы по технологии FSP PANEL для Москвы и Московской области."
+    }
+  ],
+  "categories": [
+    {
+      "id": "house",
+      "group": "exclusive",
+      "slug": "fsp-doma",
+      "name": "FSP | Дома",
+      "legacyUrl": true
+    },
+    {
+      "id": "spa",
+      "group": "exclusive",
+      "slug": "fsp-spa-kompleksy",
+      "name": "FSP | СПА-комплексы",
+      "legacyUrl": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "house-5x6",
+      "slug": "fsp-dom-5x6",
+      "name": "Дом 5×6",
+      "group": "ready",
+      "productType": "Модульный дом",
+      "order": 1,
+      "menu": true,
+      "priceFrom": 1950000,
+      "area": "30 м²",
+      "size": "5 × 6 м",
+      "summary": "Спальня, санузел и кухня-гостиная с панорамными окнами. Для жизни круглый год, сдачи в аренду или гостевого дома.",
+      "description": "Спальня, санузел и кухня-гостиная с панорамными окнами. Для жизни круглый год, сдачи в аренду или гостевого дома.",
+      "title": "Дом 5×6 — модульный дом 30 м² под ключ | МСК ЗАПАД",
+      "seoDescription": "Модульный дом 5×6 из FSP PANEL, 30 м². Планировка, фотографии и комплектация. Производство МСК ЗАПАД в Можайске. Спальня, санузел и кухня-гостиная с панорамными окнами. Для жизни круглый год, сдачи в аренду или гостевого дома.",
+      "specs": [
+        {
+          "name": "Вместимость",
+          "value": "для 2–3 человек"
+        },
+        {
+          "name": "Изготовление",
+          "value": "15–30 дней"
+        },
+        {
+          "name": "Монтаж",
+          "value": "1 день"
+        },
+        {
+          "name": "Гарантия",
+          "value": "5 лет"
+        }
+      ],
+      "rooms": [
+        {
+          "name": "Кухня-гостиная",
+          "value": "15,7 м²"
+        },
+        {
+          "name": "Спальня",
+          "value": "5,8 м²"
+        },
+        {
+          "name": "Санузел",
+          "value": "3,0 м²"
+        }
+      ],
+      "equipment": [
+        "Каркас, утепление 100–150 мм, кровля",
+        "Отделка сосновой вагонкой внутри",
+        "Фасад: профлист или имитация бруса, 5 цветов",
+        "ПВХ-окна, металлическая входная дверь",
+        "Скрытая электрика в металлорукаве",
+        "Сантехника: раковина, душ, унитаз",
+        "Бойлер 50 л, гидроаккумулятор, фильтр"
+      ],
+      "options": [
+        "Сваи (9 шт., Ø76 мм): +83 000 ₽. Доставку и монтаж считаем по адресу."
+      ],
+      "media": [
+        {
+          "src": "assets/img/house56-ext.webp",
+          "width": 1536,
+          "height": 1024,
+          "kind": "ext",
+          "alt": "Дом 5×6, визуализация",
+          "cover": true,
+          "small": "assets/img/catalog/house56-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/house56-ext-480.webp"
+        },
+        {
+          "src": "assets/img/house56-int1.webp",
+          "width": 860,
+          "height": 570,
+          "kind": "int",
+          "alt": "Дом 5×6, интерьер"
+        },
+        {
+          "src": "assets/img/house56-int2.webp",
+          "width": 860,
+          "height": 570,
+          "kind": "int",
+          "alt": "Дом 5×6, интерьер"
+        },
+        {
+          "src": "assets/img/house56-int3.webp",
+          "width": 860,
+          "height": 570,
+          "kind": "int",
+          "alt": "Дом 5×6, интерьер"
+        },
+        {
+          "src": "assets/img/house56-int4.webp",
+          "width": 860,
+          "height": 570,
+          "kind": "int",
+          "alt": "Дом 5×6, интерьер"
+        },
+        {
+          "src": "assets/img/plan-house56.webp",
+          "width": 1460,
+          "height": 1078,
+          "kind": "plan",
+          "alt": "Планировка: Дом 5×6"
+        }
+      ],
+      "materials": [
+        "Фасад из профлиста или имитации бруса",
+        "Отделка сосновой вагонкой внутри"
+      ],
+      "homeSpot": 4,
+      "homeSummary": "Спальня, санузел и кухня-гостиная с панорамными окнами."
+    },
+    {
+      "id": "house-5x12",
+      "slug": "fsp-dom-5x12",
+      "name": "Дом 5×12",
+      "group": "ready",
+      "productType": "Модульный дом",
+      "order": 2,
+      "menu": true,
+      "priceFrom": 3900000,
+      "area": "60 м²",
+      "size": "5 × 12 м",
+      "summary": "Семейный дом: кухня-гостиная, две спальни, прихожая и санузел 5 м². Крыльцо входит в проект.",
+      "description": "Семейный дом: кухня-гостиная, две спальни, прихожая и санузел 5 м². Крыльцо входит в проект.",
+      "title": "Дом 5×12 — модульный дом 60 м² под ключ | МСК ЗАПАД",
+      "seoDescription": "Модульный дом 5×12 из FSP PANEL, 60 м². Планировка, фотографии и комплектация. Производство МСК ЗАПАД в Можайске. Семейный дом: кухня-гостиная, две спальни, прихожая и санузел 5 м². Крыльцо входит в проект.",
+      "specs": [
+        {
+          "name": "Вместимость",
+          "value": "две отдельные спальни"
+        },
+        {
+          "name": "Изготовление",
+          "value": "15–30 дней"
+        },
+        {
+          "name": "Монтаж",
+          "value": "1 день"
+        },
+        {
+          "name": "Гарантия",
+          "value": "5 лет"
+        }
+      ],
+      "rooms": [
+        {
+          "name": "Кухня-гостиная",
+          "value": "15,1 м²"
+        },
+        {
+          "name": "Спальня",
+          "value": "9,2 м²"
+        },
+        {
+          "name": "Спальня",
+          "value": "12,3 м²"
+        },
+        {
+          "name": "Санузел",
+          "value": "5,0 м²"
+        },
+        {
+          "name": "Прихожая",
+          "value": "5,0 м²"
+        },
+        {
+          "name": "Крыльцо",
+          "value": "1,6 м²"
+        }
+      ],
+      "equipment": [
+        "Каркас, утепление 100–150 мм, кровля",
+        "Отделка сосновой вагонкой внутри",
+        "Фасад: профлист или имитация бруса, 5 цветов",
+        "ПВХ-окна, металлическая входная дверь",
+        "Скрытая электрика в металлорукаве",
+        "Сантехника: раковина, душ, унитаз",
+        "Бойлер 50 л, гидроаккумулятор, фильтр"
+      ],
+      "options": [
+        "Сваи (под модуль 5×12): +166 000 ₽. Доставку и монтаж считаем по адресу."
+      ],
+      "media": [
+        {
+          "src": "assets/img/house512-ext.webp",
+          "width": 1448,
+          "height": 1086,
+          "kind": "ext",
+          "alt": "Дом 5×12, визуализация",
+          "cover": true,
+          "small": "assets/img/catalog/house512-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/house512-ext-480.webp"
+        },
+        {
+          "src": "assets/img/house512-int1.webp",
+          "width": 860,
+          "height": 409,
+          "kind": "int",
+          "alt": "Дом 5×12, интерьер"
+        },
+        {
+          "src": "assets/img/house512-int2.webp",
+          "width": 669,
+          "height": 860,
+          "kind": "int",
+          "alt": "Дом 5×12, интерьер"
+        },
+        {
+          "src": "assets/img/house512-int3.webp",
+          "width": 860,
+          "height": 785,
+          "kind": "int",
+          "alt": "Дом 5×12, интерьер"
+        },
+        {
+          "src": "assets/img/house512-int4.webp",
+          "width": 860,
+          "height": 809,
+          "kind": "int",
+          "alt": "Дом 5×12, интерьер"
+        },
+        {
+          "src": "assets/img/house512-int5.webp",
+          "width": 846,
+          "height": 860,
+          "kind": "int",
+          "alt": "Дом 5×12, интерьер"
+        },
+        {
+          "src": "assets/img/plan-house512.webp",
+          "width": 1360,
+          "height": 1157,
+          "kind": "plan",
+          "alt": "Планировка: Дом 5×12"
+        }
+      ],
+      "materials": [
+        "Фасад из профлиста или имитации бруса",
+        "Отделка сосновой вагонкой внутри"
+      ],
+      "homeSpot": 0,
+      "homeSummary": "Кухня-гостиная, две спальни, прихожая и санузел."
+    },
+    {
+      "id": "bath-5x6",
+      "slug": "fsp-banya-5x6",
+      "name": "Баня 5×6",
+      "group": "ready",
+      "productType": "Модульная баня",
+      "order": 3,
+      "menu": true,
+      "priceFrom": 1990000,
+      "area": "30 м²",
+      "size": "5 × 6 м",
+      "summary": "Семейная баня: парная, санузел с душем и большая комната отдыха со столом на компанию.",
+      "description": "Семейная баня: парная, санузел с душем и большая комната отдыха со столом на компанию.",
+      "title": "Баня 5×6 — модульная баня 30 м² под ключ | МСК ЗАПАД",
+      "seoDescription": "Модульная баня 5×6 из FSP PANEL, 30 м². Планировка, фотографии и комплектация. Производство МСК ЗАПАД в Можайске. Семейная баня: парная, санузел с душем и большая комната отдыха со столом на компанию.",
+      "specs": [
+        {
+          "name": "Вместимость",
+          "value": "для 2–4 человек"
+        },
+        {
+          "name": "Изготовление",
+          "value": "7–14 дней"
+        },
+        {
+          "name": "Монтаж",
+          "value": "1 день"
+        },
+        {
+          "name": "Гарантия",
+          "value": "5 лет"
+        }
+      ],
+      "rooms": [
+        {
+          "name": "Комната отдыха",
+          "value": "7,4 м²"
+        },
+        {
+          "name": "Санузел",
+          "value": "3,67 м²"
+        },
+        {
+          "name": "Парная",
+          "value": "3,67 м²"
+        }
+      ],
+      "equipment": [
+        "Стены из панелей FSP PANEL",
+        "Отделка сосновой вагонкой внутри",
+        "Фасад: профлист или имитация бруса, 5 цветов",
+        "ПВХ-окна, металлическая входная дверь",
+        "Печь для бани, камень в комплекте",
+        "Скрытая электрика в металлорукаве",
+        "Сантехника: раковина, душ, унитаз",
+        "Бойлер 50 л, гидроаккумулятор, фильтр"
+      ],
+      "options": [
+        "Дровяная печь или электропечь. Состав и стоимость варианта уточняются при расчёте.",
+        "Сваи (9 шт., Ø76 мм): +83 000 ₽. Доставку и монтаж считаем по адресу."
+      ],
+      "media": [
+        {
+          "src": "assets/img/bath56-ext.webp",
+          "width": 1448,
+          "height": 1086,
+          "kind": "ext",
+          "alt": "Баня 5×6, визуализация",
+          "cover": true,
+          "small": "assets/img/catalog/bath56-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/bath56-ext-480.webp"
+        },
+        {
+          "src": "assets/img/bath56-int1.webp",
+          "width": 860,
+          "height": 726,
+          "kind": "int",
+          "alt": "Баня 5×6, интерьер"
+        },
+        {
+          "src": "assets/img/bath56-int2.webp",
+          "width": 738,
+          "height": 860,
+          "kind": "int",
+          "alt": "Баня 5×6, интерьер"
+        },
+        {
+          "src": "assets/img/bath56-int3.webp",
+          "width": 860,
+          "height": 834,
+          "kind": "int",
+          "alt": "Баня 5×6, интерьер"
+        },
+        {
+          "src": "assets/img/bath56-int4.webp",
+          "width": 797,
+          "height": 860,
+          "kind": "int",
+          "alt": "Баня 5×6, интерьер"
+        },
+        {
+          "src": "assets/img/plan-bath56.webp",
+          "width": 1365,
+          "height": 1152,
+          "kind": "plan",
+          "alt": "Планировка: Баня 5×6"
+        }
+      ],
+      "materials": [
+        "Фасад из профлиста или имитации бруса",
+        "Отделка сосновой вагонкой внутри"
+      ],
+      "homeSpot": 9,
+      "homeSummary": "Семейная баня с большой комнатой отдыха."
+    },
+    {
+      "id": "bath-2x6",
+      "slug": "fsp-banya-2-5x6",
+      "name": "Баня 2,5×6",
+      "group": "ready",
+      "productType": "Модульная баня",
+      "order": 4,
+      "menu": true,
+      "priceFrom": 990000,
+      "area": "15 м²",
+      "size": "2,5 × 6 м",
+      "summary": "Парная, душевая и комната отдыха. Быстро прогревается и встаёт даже на небольшой участок.",
+      "description": "Парная, душевая и комната отдыха. Быстро прогревается и встаёт даже на небольшой участок.",
+      "title": "Баня 2,5×6 — модульная баня 15 м² под ключ | МСК ЗАПАД",
+      "seoDescription": "Модульная баня 2,5×6 из FSP PANEL, 15 м². Планировка, фотографии и комплектация. Производство МСК ЗАПАД в Можайске. Парная, душевая и комната отдыха. Быстро прогревается и встаёт даже на небольшой участок.",
+      "specs": [
+        {
+          "name": "Вместимость",
+          "value": "для 2–4 человек"
+        },
+        {
+          "name": "Изготовление",
+          "value": "7–14 дней"
+        },
+        {
+          "name": "Монтаж",
+          "value": "1 день"
+        },
+        {
+          "name": "Гарантия",
+          "value": "5 лет"
+        }
+      ],
+      "rooms": [
+        {
+          "name": "Парная",
+          "value": "3,67 м²"
+        },
+        {
+          "name": "Душевая",
+          "value": "0,91 м²"
+        },
+        {
+          "name": "Комната отдыха",
+          "value": "7,4 м²"
+        }
+      ],
+      "equipment": [
+        "Стены из панелей FSP PANEL",
+        "Отделка сосновой вагонкой внутри",
+        "Фасад: профлист или имитация бруса, 5 цветов",
+        "ПВХ-окна, металлическая входная дверь",
+        "Печь для бани, камень в комплекте",
+        "Скрытая электрика в металлорукаве",
+        "Сантехника: раковина, душ, унитаз",
+        "Бойлер 50 л, гидроаккумулятор, фильтр"
+      ],
+      "options": [
+        "Дровяная печь или электропечь. Состав и стоимость варианта уточняются при расчёте.",
+        "Сваи (под модуль 2,5×6): +59 500 ₽. Доставку и монтаж считаем по адресу."
+      ],
+      "media": [
+        {
+          "src": "assets/img/bath256-ext.webp",
+          "width": 1448,
+          "height": 1086,
+          "kind": "ext",
+          "alt": "Баня 2,5×6, визуализация",
+          "cover": true,
+          "small": "assets/img/catalog/bath256-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/bath256-ext-480.webp"
+        },
+        {
+          "src": "assets/img/bath256-int1.webp",
+          "width": 860,
+          "height": 645,
+          "kind": "int",
+          "alt": "Баня 2,5×6, интерьер"
+        },
+        {
+          "src": "assets/img/bath256-int2.webp",
+          "width": 860,
+          "height": 646,
+          "kind": "int",
+          "alt": "Баня 2,5×6, интерьер"
+        },
+        {
+          "src": "assets/img/bath256-int3.webp",
+          "width": 860,
+          "height": 645,
+          "kind": "int",
+          "alt": "Баня 2,5×6, интерьер"
+        },
+        {
+          "src": "assets/img/bath256-int4.webp",
+          "width": 645,
+          "height": 860,
+          "kind": "int",
+          "alt": "Баня 2,5×6, интерьер"
+        },
+        {
+          "src": "assets/img/plan-bath256.webp",
+          "width": 1378,
+          "height": 1141,
+          "kind": "plan",
+          "alt": "Планировка: Баня 2,5×6"
+        }
+      ],
+      "materials": [
+        "Фасад из профлиста или имитации бруса",
+        "Отделка сосновой вагонкой внутри"
+      ],
+      "homeSpot": 3,
+      "homeSummary": "Парная, душевая и комната отдыха — встанет даже на небольшой участок."
+    },
+    {
+      "id": "bath-5x8",
+      "slug": "fsp-banya-4-9x7-7",
+      "name": "Баня 4,9×7,7",
+      "group": "ready",
+      "productType": "Модульная баня",
+      "order": 5,
+      "menu": true,
+      "priceFrom": 2680000,
+      "area": "38 м²",
+      "size": "4,9 × 7,7 м",
+      "summary": "Баня с отдельной спальней: парная, санузел с душем и комната отдыха 10 м². Можно остаться с ночёвкой.",
+      "description": "Баня с отдельной спальней: парная, санузел с душем и комната отдыха 10 м². Можно остаться с ночёвкой.",
+      "title": "Баня 4,9×7,7 — модульная баня 38 м² под ключ | МСК ЗАПАД",
+      "seoDescription": "Модульная баня 4,9×7,7 из FSP PANEL, 38 м². Планировка, фотографии и комплектация. Производство МСК ЗАПАД в Можайске. Баня с отдельной спальней: парная, санузел с душем и комната отдыха 10 м². Можно остаться с ночёвкой.",
+      "specs": [
+        {
+          "name": "Вместимость",
+          "value": "со спальней 11 м²"
+        },
+        {
+          "name": "Изготовление",
+          "value": "по запросу"
+        },
+        {
+          "name": "Монтаж",
+          "value": "1 день"
+        },
+        {
+          "name": "Гарантия",
+          "value": "5 лет"
+        }
+      ],
+      "rooms": [
+        {
+          "name": "Спальня",
+          "value": "11,0 м²"
+        },
+        {
+          "name": "Комната отдыха",
+          "value": "10,2 м²"
+        },
+        {
+          "name": "Санузел",
+          "value": "4,9 м²"
+        },
+        {
+          "name": "Парная",
+          "value": "4,9 м²"
+        }
+      ],
+      "equipment": [
+        "Стены из панелей FSP PANEL",
+        "Отделка сосновой вагонкой внутри",
+        "Фасад: профлист или имитация бруса, 5 цветов",
+        "ПВХ-окна, металлическая входная дверь",
+        "Печь для бани, камень в комплекте",
+        "Скрытая электрика в металлорукаве",
+        "Сантехника: раковина, душ, унитаз",
+        "Бойлер 50 л, гидроаккумулятор, фильтр"
+      ],
+      "options": [
+        "Дровяная печь или электропечь. Состав и стоимость варианта уточняются при расчёте.",
+        "Сваи считаем под модуль. Доставку и монтаж считаем по адресу."
+      ],
+      "media": [
+        {
+          "src": "assets/img/bath49-ext.webp",
+          "width": 1400,
+          "height": 1050,
+          "kind": "ext",
+          "alt": "Баня 4,9×7,7, визуализация",
+          "cover": true,
+          "small": "assets/img/catalog/bath49-ext-800.webp",
+          "smallWidth": 800,
+          "thumbnail": "assets/img/catalog/bath49-ext-480.webp"
+        },
+        {
+          "src": "assets/img/bath49-int1.webp",
+          "width": 860,
+          "height": 721,
+          "kind": "int",
+          "alt": "Баня 4,9×7,7, интерьер"
+        },
+        {
+          "src": "assets/img/bath49-int2.webp",
+          "width": 860,
+          "height": 720,
+          "kind": "int",
+          "alt": "Баня 4,9×7,7, интерьер"
+        },
+        {
+          "src": "assets/img/bath49-int3.webp",
+          "width": 860,
+          "height": 723,
+          "kind": "int",
+          "alt": "Баня 4,9×7,7, интерьер"
+        },
+        {
+          "src": "assets/img/bath49-int4.webp",
+          "width": 860,
+          "height": 720,
+          "kind": "int",
+          "alt": "Баня 4,9×7,7, интерьер"
+        },
+        {
+          "src": "assets/img/plan-bath49.webp",
+          "width": 1369,
+          "height": 1149,
+          "kind": "plan",
+          "alt": "Планировка: Баня 4,9×7,7"
+        }
+      ],
+      "materials": [
+        "Фасад из профлиста или имитации бруса",
+        "Отделка сосновой вагонкой внутри"
+      ],
+      "homeSpot": 6,
+      "homeSummary": "С отдельной спальней — можно остаться с ночёвкой."
+    },
+    {
+      "id": "fsp-house-30",
+      "slug": "fsp-house-30",
+      "name": "FSP HOUSE-30",
+      "group": "exclusive",
+      "category": "house",
+      "productType": "Архитектурный дом",
+      "order": 30,
+      "menu": true,
+      "priceFrom": 2290000,
+      "area": "30 м²",
+      "size": "5 × 6 м",
+      "summary": "Компактный дом с открытой террасой или крытой верандой.",
+      "description": "Модифицированный дом для двух-трёх человек. Standard комплектуется открытой террасой 5 м², а Lounge Zone — крытой верандой 12,5 м².",
+      "title": "FSP HOUSE-30 — архитектурный модульный дом 30 м² | МСК ЗАПАД",
+      "seoDescription": "Модифицированный дом FSP HOUSE-30 из панелей FSP PANEL. Standard с открытой террасой и Lounge Zone с крытой верандой. Цены, фотографии и планировки.",
+      "specs": [
+        {
+          "name": "Вместимость",
+          "value": "2–3 человека"
+        },
+        {
+          "name": "Монтаж",
+          "value": "1 день"
+        },
+        {
+          "name": "Гарантия",
+          "value": "5 лет"
+        },
+        {
+          "name": "Изготовление",
+          "value": "15–30 дней"
+        }
+      ],
+      "rooms": [
+        {
+          "name": "Кухня-гостиная",
+          "value": "≈ 13 м²"
+        },
+        {
+          "name": "Спальня",
+          "value": "≈ 8 м²"
+        },
+        {
+          "name": "Санузел",
+          "value": "≈ 4 м²"
+        }
+      ],
+      "equipment": [
+        "Фасад из лиственницы и металла.",
+        "Отделка с натуральным деревом и архитектурная подсветка фасада."
+      ],
+      "options": [
+        "Сваи, доставку и монтаж считаем по адресу."
+      ],
+      "media": [
+        {
+          "src": "assets/img/fsp30-mod-std-main.webp",
+          "width": 1672,
+          "height": 941,
+          "kind": "ext",
+          "alt": "FSP HOUSE-30, общий вид, модифицированный Standard",
+          "cover": true,
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-main-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-main-960.webp",
+          "smallWidth": 960
+        },
+        {
+          "src": "assets/img/fsp30-mod-std-living.webp",
+          "width": 1536,
+          "height": 1024,
+          "kind": "int",
+          "alt": "FSP HOUSE-30, кухня-гостиная, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-living-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-living-960.webp",
+          "smallWidth": 960
+        },
+        {
+          "src": "assets/img/fsp30-mod-std-bedroo.webp",
+          "width": 1536,
+          "height": 1024,
+          "kind": "int",
+          "alt": "FSP HOUSE-30, спальня, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-bedroo-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-bedroo-960.webp",
+          "smallWidth": 960
+        },
+        {
+          "src": "assets/img/fsp30-mod-std-bath.webp",
+          "width": 1536,
+          "height": 1024,
+          "kind": "int",
+          "alt": "FSP HOUSE-30, санузел, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-bath-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-bath-960.webp",
+          "smallWidth": 960
+        },
+        {
+          "src": "assets/img/fsp30-mod-std-front.webp",
+          "width": 1536,
+          "height": 1024,
+          "kind": "ext",
+          "alt": "FSP HOUSE-30, главный фасад, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-front-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-front-960.webp",
+          "smallWidth": 960
+        },
+        {
+          "src": "assets/img/fsp30-mod-std-long.webp",
+          "width": 1672,
+          "height": 941,
+          "kind": "ext",
+          "alt": "FSP HOUSE-30, боковой фасад, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-long-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-long-960.webp",
+          "smallWidth": 960
+        },
+        {
+          "src": "assets/img/fsp30-mod-std-side.webp",
+          "width": 1536,
+          "height": 1024,
+          "kind": "ext",
+          "alt": "FSP HOUSE-30, торец, модифицированный Standard",
+          "thumbnail": "assets/img/catalog/fsp30-mod-std-side-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-std-side-960.webp",
+          "smallWidth": 960
+        },
+        {
+          "src": "assets/img/fsp30-mod-std-plan.webp",
+          "width": 1107,
+          "height": 1421,
+          "kind": "plan",
+          "alt": "FSP HOUSE-30, планировка, модифицированный Standard",
+          "caption": "Standard"
+        },
+        {
+          "src": "assets/img/fsp30-mod-lounge-mai.webp",
+          "width": 1658,
+          "height": 941,
+          "kind": "ext",
+          "alt": "FSP HOUSE-30 Lounge Zone, фасад с крытой верандой",
+          "variant": "lounge",
+          "thumbnail": "assets/img/catalog/fsp30-mod-lounge-mai-600.webp",
+          "thumbnailWidth": 600,
+          "small": "assets/img/catalog/fsp30-mod-lounge-mai-960.webp",
+          "smallWidth": 960
+        },
+        {
+          "src": "assets/img/fsp30-mod-lounge-pla.webp",
+          "width": 1032,
+          "height": 1523,
+          "kind": "plan",
+          "alt": "FSP HOUSE-30, планировка, модифицированный Lounge Zone",
+          "variant": "lounge",
+          "caption": "Lounge Zone"
+        }
+      ],
+      "variants": {
+        "standard": {
+          "label": "Standard",
+          "note": "Открытая терраса · 5 м²"
+        },
+        "lounge": {
+          "label": "Lounge Zone",
+          "note": "Крытая веранда · 12,5 м²",
+          "priceFrom": 2690000
+        }
+      }
+    },
+    {
+      "id": "fsp-house-50-loft",
+      "slug": "fsp-house-50-loft",
+      "name": "FSP HOUSE-50 | LOFT",
+      "group": "exclusive",
+      "category": "house",
+      "productType": "Одноэтажный дом",
+      "order": 40,
+      "priceFrom": 3890000,
+      "area": "50 м²",
+      "size": "5 × 10 м",
+      "summary": "Одноэтажный дом с двумя спальнями и террасой в стиле Dark Industrial Loft.",
+      "description": "Одноэтажный дом на основе FSP PANEL. Односкатная крыша, клинкер и лиственница формируют сдержанный индустриальный фасад. Внутри — кухня-гостиная, мастер-спальня, дополнительная спальня и два санузла. Из жилой зоны можно выйти на террасу.",
+      "title": "FSP HOUSE-50 | LOFT — одноэтажный дом 50 м² в стиле лофт | МСК ЗАПАД",
+      "seoDescription": "FSP HOUSE-50 | LOFT — авторский одноэтажный дом 5×10 м, 50 м². Две спальни, два санузла и терраса. Фотографии фасада, интерьера и планировка.",
+      "specs": [
+        {
+          "name": "Полезная площадь",
+          "value": "39,67 м²"
+        },
+        {
+          "name": "Площадь закрытого контура",
+          "value": "50 м²"
+        },
+        {
+          "name": "Спальни",
+          "value": "2"
+        },
+        {
+          "name": "Санузлы",
+          "value": "2"
+        }
+      ],
+      "rooms": [
+        {
+          "name": "Кухня-гостиная"
+        },
+        {
+          "name": "Мастер-спальня"
+        },
+        {
+          "name": "Дополнительная спальня"
+        },
+        {
+          "name": "Два санитарных помещения"
+        },
+        {
+          "name": "Прихожая"
+        },
+        {
+          "name": "Терраса"
+        }
+      ],
+      "materials": [
+        "Клинкерная плитка и лиственница на фасаде",
+        "Односкатная кровля"
+      ],
+      "media": [
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-entry-side.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-entry-side-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "ext",
+          "alt": "Вид на главный вход и боковой фасад",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-entry-side-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-entry.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-entry-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "ext",
+          "alt": "Главный вход и односкатная кровля",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-entry-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-back.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-back-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "ext",
+          "alt": "Фасад с остеклением спален",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-back-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-terrace.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-terrace-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "ext",
+          "alt": "Фасад со стороны террасы и панорамного остекления",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-terrace-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-side.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-side-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "ext",
+          "alt": "Торцевой фасад из клинкера и дерева",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-side-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-bedroom.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-bedroom-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "int",
+          "alt": "Дополнительная спальня",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-bedroom-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-day.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-day-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "ext",
+          "alt": "Дневной вид дома с террасой",
+          "avif": "assets/img/catalog/fsp-house-50-loft-day.avif",
+          "cover": true,
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-day-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-night.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-night-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "ext",
+          "alt": "Дом с архитектурной подсветкой вечером",
+          "smallWidth": 960,
+          "mode": "night",
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-night-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-living.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-living-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "int",
+          "alt": "Диванная зона кухни-гостиной",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-living-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-dining.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-dining-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "int",
+          "alt": "Обеденный стол рядом с кухней",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-dining-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-dining-window.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-dining-window-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "int",
+          "alt": "Обеденная зона у панорамного окна",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-dining-window-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-kitchen.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-kitchen-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "int",
+          "alt": "Кухонный гарнитур и гостиная",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-kitchen-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-master.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-master-960.webp",
+          "width": 1600,
+          "height": 938,
+          "kind": "int",
+          "alt": "Мастер-спальня с видом на террасу",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-master-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-master-entry.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-master-entry-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "int",
+          "alt": "Вход в мастер-спальню со стороны санузла",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-master-entry-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-bathroom.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-bathroom-960.webp",
+          "width": 1439,
+          "height": 954,
+          "kind": "int",
+          "alt": "Общий санузел",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-bathroom-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-plan.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-plan-680.webp",
+          "width": 2000,
+          "height": 1246,
+          "kind": "plan",
+          "alt": "Планировка дома с двумя спальнями, двумя санузлами и террасой",
+          "smallWidth": 680
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-hall.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-hall-960.webp",
+          "width": 1498,
+          "height": 941,
+          "kind": "int",
+          "alt": "Прихожая",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-hall-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-house-50-loft-master-bath.webp",
+          "small": "assets/img/catalog/fsp-house-50-loft-master-bath-960.webp",
+          "width": 1600,
+          "height": 900,
+          "kind": "int",
+          "alt": "Санузел мастер-спальни",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-house-50-loft-master-bath-600.webp",
+          "thumbnailWidth": 600
+        }
+      ]
+    },
+    {
+      "id": "fsp-spa-30",
+      "slug": "fsp-spa-30",
+      "name": "FSP SPA-30",
+      "group": "exclusive",
+      "category": "spa",
+      "productType": "Частный СПА-комплекс",
+      "order": 50,
+      "priceFrom": 1850000,
+      "area": "30 м²",
+      "size": "5 × 6 м",
+      "summary": "Частный СПА-комплекс с парной, панорамным остеклением и крытой верандой с купелью.",
+      "description": "СПА-павильон для загородного участка, глэмпинга или базы отдыха. В закрытом модуле находятся парная и комната отдыха. Под крытой верандой — зона с купелью. Панорамное остекление и архитектурная подсветка связывают интерьер с участком.",
+      "title": "FSP SPA-30 — частный модульный СПА-комплекс с купелью | МСК ЗАПАД",
+      "seoDescription": "FSP SPA-30, модульный СПА-комплекс 5×6 м с парной, комнатой отдыха и крытой верандой с купелью. Фотографии и планировка МСК ЗАПАД.",
+      "specs": [
+        {
+          "name": "Общая площадь",
+          "value": "30 м²"
+        },
+        {
+          "name": "Закрытый модуль",
+          "value": "12,5 м²"
+        },
+        {
+          "name": "Крытая веранда",
+          "value": "17,5 м²"
+        }
+      ],
+      "rooms": [
+        {
+          "name": "Комната отдыха"
+        },
+        {
+          "name": "Парная"
+        },
+        {
+          "name": "Зона отдыха с купелью"
+        }
+      ],
+      "features": [
+        "Панорамное остекление",
+        "Архитектурная подсветка"
+      ],
+      "media": [
+        {
+          "src": "assets/img/catalog/fsp-spa-30-interior.webp",
+          "small": "assets/img/catalog/fsp-spa-30-interior-960.webp",
+          "width": 1419,
+          "height": 1045,
+          "kind": "int",
+          "alt": "Зона отдыха с деревянной отделкой и шкафами",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-interior-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-spa-30-sauna.webp",
+          "small": "assets/img/catalog/fsp-spa-30-sauna-960.webp",
+          "width": 1110,
+          "height": 1293,
+          "kind": "int",
+          "alt": "Парная с деревянными полками",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-sauna-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-spa-30-lounge.webp",
+          "small": "assets/img/catalog/fsp-spa-30-lounge-960.webp",
+          "width": 1448,
+          "height": 1086,
+          "kind": "int",
+          "alt": "Комната отдыха с диваном и панорамным остеклением",
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-lounge-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-spa-30-day.webp",
+          "small": "assets/img/catalog/fsp-spa-30-day-960.webp",
+          "width": 1536,
+          "height": 1024,
+          "kind": "ext",
+          "alt": "СПА-павильон с двумя купелями на веранде днём",
+          "avif": "assets/img/catalog/fsp-spa-30-day.avif",
+          "cover": true,
+          "smallWidth": 960,
+          "thumbnail": "assets/img/catalog/fsp-spa-30-day-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-spa-30-night.webp",
+          "small": "assets/img/catalog/fsp-spa-30-night-960.webp",
+          "width": 1536,
+          "height": 1024,
+          "kind": "ext",
+          "alt": "СПА-павильон с архитектурной подсветкой вечером",
+          "smallWidth": 960,
+          "mode": "night",
+          "thumbnail": "assets/img/catalog/fsp-spa-30-night-600.webp",
+          "thumbnailWidth": 600
+        },
+        {
+          "src": "assets/img/catalog/fsp-spa-30-plan.webp",
+          "small": "assets/img/catalog/fsp-spa-30-plan-680.webp",
+          "width": 1290,
+          "height": 1856,
+          "kind": "plan",
+          "alt": "Планировка закрытого модуля и крытой веранды",
+          "smallWidth": 473
+        }
+      ]
+    }
+  ],
+  "artwork": {
+    "hero": {
+      "alt": "Модульный дом в лесу с архитектурной подсветкой",
+      "src": "assets/img/catalog/forest-house.webp",
+      "width": 1672,
+      "height": 941,
+      "small": "assets/img/catalog/forest-house-1024.webp",
+      "smallWidth": 1024,
+      "thumbnail": "assets/img/catalog/forest-house-640.webp",
+      "thumbnailWidth": 640,
+      "avif": "assets/img/catalog/forest-house.avif"
+    },
+    "enquiry": {
+      "alt": "Детали строительства модульного дома: лиственница, остекление и чертежи",
+      "src": "assets/img/catalog/construction-detail.webp",
+      "width": 808,
+      "height": 1010,
+      "thumbnail": "assets/img/catalog/construction-detail-480.webp",
+      "thumbnailWidth": 480
+    }
+  }
+}
